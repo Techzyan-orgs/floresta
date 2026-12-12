@@ -53,7 +53,7 @@ pnpm start        # serves the production build on :3000
 | Name | Required | Example | Purpose |
 |---|---|---|---|
 | `NEXT_PUBLIC_SITE_URL` | yes, in production | `https://floresta.com` | Canonical URLs, Open Graph, sitemap, robots, and the only host allowed to be indexed |
-| `NEXT_PUBLIC_RESTAURANT_URL` | no | `https://restaurant.example.com` | The separately deployed Floresta restaurant site. When set, "Visit the cafe" (Stay and dine section) and "Floresta Cafe" (footer) link to it in a new tab. When empty, those links are hidden. |
+| `NEXT_PUBLIC_RESTAURANT_URL` | no | `https://restaurant.example.com` | The separately deployed Floresta restaurant site. The "Floresta Restaurant" navbar button (desktop and mobile menu) and the "Visit Floresta Restaurant" button in the Stay and dine section always show and open it in a new tab; until this is set they fall back to the restaurant's Facebook page. The footer's "Floresta Cafe" link shows only when this is set. |
 
 Both are read at build time (they're `NEXT_PUBLIC_`), so rebuild after changing them.
 Any host other than `NEXT_PUBLIC_SITE_URL`'s gets `X-Robots-Tag: noindex, nofollow`, so preview deployments are not indexed.

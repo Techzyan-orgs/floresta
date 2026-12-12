@@ -35,7 +35,7 @@ import { MapCard } from "@/components/MapCard";
 import { WhatsAppCard } from "@/components/WhatsAppCard";
 import { Crescent, Star4, StarField } from "@/components/ornaments/Ornaments";
 import { hero, highlights, hours, rooms } from "@/config/guest-house";
-import { contact, restaurantUrl, whatsappLink } from "@/config/site";
+import { contact, restaurantHref, restaurantUrl, whatsappLink } from "@/config/site";
 import { BookButton, BookingProvider } from "./Booking";
 import { Gallery } from "./Gallery";
 import { RoomCard } from "./RoomCard";
@@ -69,8 +69,20 @@ export function GuestHousePage() {
           { href: "#gallery", label: "Gallery" },
           { href: "#location", label: "Contact" },
         ]}
+        actions={
+          <ButtonLink href={restaurantHref} variant="accent" target="_blank" rel="noopener" className="hidden md:inline-flex">
+            <UtensilsCrossed aria-hidden="true" /> Floresta Restaurant
+          </ButtonLink>
+        }
         cta={<BookButton />}
-        mobileCta={<BookButton className="w-full" />}
+        mobileCta={
+          <div className="flex flex-col gap-2">
+            <ButtonLink href={restaurantHref} variant="accent" target="_blank" rel="noopener" className="w-full">
+              <UtensilsCrossed aria-hidden="true" /> Floresta Restaurant
+            </ButtonLink>
+            <BookButton className="w-full" />
+          </div>
+        }
       />
 
       <main id="main" className="overflow-x-clip">
@@ -181,12 +193,9 @@ export function GuestHousePage() {
                 quiet dinner.
               </p>
               <div className="mt-8 flex flex-wrap gap-3">
-                {restaurantUrl ? (
-                  <ButtonLink href={restaurantUrl} variant="onDeep" size="lg" target="_blank" rel="noopener">
-                    <UtensilsCrossed aria-hidden="true" /> Visit the cafe
-                  </ButtonLink>
-                ) : null}
-                <BookButton variant="accent" size="lg" />
+                <ButtonLink href={restaurantHref} variant="accent" size="lg" target="_blank" rel="noopener">
+                  <UtensilsCrossed aria-hidden="true" /> Visit Floresta Restaurant <ArrowRight aria-hidden="true" />
+                </ButtonLink>
               </div>
             </div>
             <div className="relative min-h-72 lg:col-span-6">

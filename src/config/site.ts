@@ -5,7 +5,7 @@ export const siteUrl = (process.env.NEXT_PUBLIC_SITE_URL ?? "http://localhost:30
 
 /**
  * Floresta restaurant, the sister business downstairs. It is deployed as its own site, so this is an external URL.
- * Set NEXT_PUBLIC_RESTAURANT_URL to show the restaurant links; when it is unset they are hidden.
+ * Set NEXT_PUBLIC_RESTAURANT_URL once the restaurant site is live. The footer's "Floresta Cafe" link shows only when it is set.
  */
 export const restaurantUrl = process.env.NEXT_PUBLIC_RESTAURANT_URL?.trim().replace(/\/$/, "") || undefined;
 
@@ -35,3 +35,9 @@ export const contact = {
 export function whatsappLink(message: string) {
   return `https://wa.me/${contact.whatsapp}?text=${encodeURIComponent(message)}`;
 }
+
+/**
+ * Where the "Floresta Restaurant" buttons (navbar and Stay and dine section) go. These always show:
+ * until NEXT_PUBLIC_RESTAURANT_URL is set they fall back to the restaurant's Facebook page.
+ */
+export const restaurantHref = restaurantUrl ?? contact.facebook;
