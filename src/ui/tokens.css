@@ -3,7 +3,7 @@
  * Components only use semantic tokens (bg-canvas, text-ink, bg-brand...).
  * Default palette = "Forest", the approved Floresta palette (the restaurant's colours), light and dark (.dark).
  * An app can add its own palette by setting the same token names under a selector of its own
- * (the guest house does this in apps/web/src/styles/guest-house.css).
+ * (the guest house does this in src/styles/guest-house.css).
  *
  * Import this file AFTER `@import "tailwindcss"` in an app's globals.css.
  */

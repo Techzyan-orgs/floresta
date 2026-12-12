@@ -14,23 +14,21 @@ The restaurant site lives elsewhere; this site links to it through `NEXT_PUBLIC_
 ## Structure
 
 ```
-apps/
-  web/                 The guest house site (Next.js App Router)
-    src/app/           layout.tsx (root layout, guest house palette), page.tsx (home + LodgingBusiness JSON-LD), sitemap.ts, robots.ts
-    src/components/    Page sections (guest-house/), moon and star marks (ornaments/), Hero, MapCard, WhatsAppCard
-    src/styles/        guest-house.css: the guest house palette and fonts
-    src/config/        site.ts (URL, contact, restaurant link), guest-house.ts (rooms, hours, gallery)
-    public/images/     guest-house/ and dining/ photos
-packages/
-  ui/                  Shared design system: tokens (Forest palette), components, forest ambience (the restaurant's look)
+src/
+  app/               layout.tsx (root layout, guest house palette), page.tsx (home + LodgingBusiness JSON-LD), sitemap.ts, robots.ts
+  components/        Page sections (guest-house/), moon and star marks (ornaments/), Hero, MapCard, WhatsAppCard
+  styles/            guest-house.css: the guest house palette and fonts
+  config/            site.ts (URL, contact, restaurant link), guest-house.ts (rooms, hours, gallery)
+  ui/                Floresta design system: tokens (Forest palette), components, forest ambience. Imported as `@/ui`.
+public/images/       guest-house/ and dining/ photos
 ```
 
-It's a pnpm + Turborepo monorepo. `packages/ui` stays a workspace package so the design system is kept separate from the app.
+It's a single, standalone Next.js app (App Router) at the repo root, with no workspace or monorepo tooling.
 
 Layout and components follow `DESIGN_SYSTEM.md` (Floresta's design system, shared with the restaurant) through
-`packages/ui`. The guest house changes the tokens, not the structure: a night indigo, brass and linen palette and
+`src/ui`. The guest house changes the tokens, not the structure: a night indigo, brass and linen palette and
 Cormorant Garamond with Jost, plus a few small moon and star marks in place of the restaurant's foliage.
-See `apps/web/THEME.md`.
+See `THEME.md` and `PALETTES.md`.
 
 ## Run locally
 
@@ -38,11 +36,11 @@ Requires Node 20.9+ and pnpm 10.
 
 ```bash
 pnpm install
-cp apps/web/.env.example apps/web/.env.local
+cp .env.example .env.local
 pnpm dev          # http://localhost:3000
 ```
 
-Other scripts (run from the repo root):
+Other scripts:
 
 ```bash
 pnpm typecheck
@@ -50,7 +48,7 @@ pnpm build
 pnpm start        # serves the production build on :3000
 ```
 
-## Configuration (`apps/web`)
+## Configuration
 
 | Name | Required | Example | Purpose |
 |---|---|---|---|
@@ -62,13 +60,13 @@ Any host other than `NEXT_PUBLIC_SITE_URL`'s gets `X-Robots-Tag: noindex, nofoll
 
 ## Deploy
 
-Deploy `apps/web` as one Next.js project (for example on Vercel: root directory `apps/web`, framework Next.js; the
-pnpm workspace is detected from the repo root). Set `NEXT_PUBLIC_SITE_URL` to the production domain and, once the
-restaurant site is live, `NEXT_PUBLIC_RESTAURANT_URL` to its URL. The domain is not live yet.
+On Vercel, import the repository with the default settings: root directory `./`, framework Next.js (auto-detected),
+pnpm (detected from `pnpm-lock.yaml`). No `vercel.json` is needed. Set `NEXT_PUBLIC_SITE_URL` to the production
+domain and, once the restaurant site is live, `NEXT_PUBLIC_RESTAURANT_URL` to its URL. The domain is not live yet.
 
 ## Content still to confirm (placeholders)
 
-All in `apps/web/src/config/`:
+All in `src/config/`:
 
 - Whether the phone number takes WhatsApp, a separate front-desk number if there is one, and the Instagram handle (`site.ts`)
 - Check-in and check-out times, front desk hours (`guest-house.ts`)

@@ -1,6 +1,6 @@
 "use client";
 
-import { cn } from "@floresta/ui";
+import { cn } from "@/ui";
 import { ChevronLeft, ChevronRight, X } from "lucide-react";
 import Image from "next/image";
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";

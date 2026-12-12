@@ -12,7 +12,7 @@ import {
   StatusPill,
   WhatsAppIcon,
   Wordmark,
-} from "@floresta/ui";
+} from "@/ui";
 import {
   ArrowRight,
   BedDouble,

@@ -8,7 +8,6 @@ const PRODUCTION_HOST = new URL(process.env.NEXT_PUBLIC_SITE_URL ?? "https://flo
 
 const nextConfig: NextConfig = {
   trailingSlash: false,
-  transpilePackages: ["@floresta/ui"],
   images: { formats: ["image/avif", "image/webp"] },
   async redirects() {
     // The guest house used to live at /guest-house; keep old links working.

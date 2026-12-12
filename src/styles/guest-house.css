@@ -1,8 +1,8 @@
 /*
  * Floresta Guest House palette and fonts.
- * The layout and components are the shared Floresta design system (packages/ui); only the tokens change:
+ * The layout and components are the shared Floresta design system (src/ui); only the tokens change:
  * night indigo, brass and warm linen (no green except WhatsApp), Cormorant Garamond with Jost.
- * Same semantic token names as packages/ui. Contrast (WCAG 2.2) is listed in apps/web/THEME.md.
+ * Same semantic token names as src/ui. Contrast (WCAG 2.2) is listed in THEME.md.
  */
 
 [data-palette="guest-house"] {

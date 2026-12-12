@@ -1,6 +1,0 @@
-@import "tailwindcss";
-@import "@floresta/ui/tokens.css";
-@import "../styles/guest-house.css";
-
-/* Let Tailwind see classes used inside the shared UI package. */
-@source "../../../../packages/ui/src";

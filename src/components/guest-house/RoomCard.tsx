@@ -1,4 +1,4 @@
-import { Card, Chip } from "@floresta/ui";
+import { Card, Chip } from "@/ui";
 import { Check, Users } from "lucide-react";
 import Image from "next/image";
 import type { Room } from "@/config/guest-house";

@@ -8,7 +8,7 @@ The palette is chosen with `data-palette` on `<html>` (or any wrapper):
 | Forest (approved Floresta palette, DESIGN_SYSTEM.md §3) | The restaurant's colours; the default token set | default (`:root`, `.dark`) |
 
 The guest house no longer uses a palette from this package. Its own palette and fonts
-lives in `apps/web/src/styles/guest-house.css` and is documented in `apps/web/THEME.md`.
+lives in `src/styles/guest-house.css` and is documented in `THEME.md`.
 
 ## WhatsApp channel colour (every palette)
 

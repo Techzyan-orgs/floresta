@@ -1,4 +1,4 @@
-import { Chip } from "@floresta/ui";
+import { Chip } from "@/ui";
 import Image from "next/image";
 import type { ReactNode } from "react";
 import { Crescent, StarField } from "./ornaments/Ornaments";

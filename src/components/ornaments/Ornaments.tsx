@@ -1,4 +1,4 @@
-import { cn } from "@floresta/ui";
+import { cn } from "@/ui";
 import type { CSSProperties } from "react";
 
 /**

@@ -1,4 +1,4 @@
-import { ThemeScript } from "@floresta/ui";
+import { ThemeScript } from "@/ui";
 import { Cormorant_Garamond, Jost } from "next/font/google";
 import type { ReactNode } from "react";
 import "../app/globals.css";

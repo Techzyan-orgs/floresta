@@ -1,6 +1,6 @@
 # Guest house theme
 
-The guest house uses the same layout and components as the restaurant (Floresta's design system in `packages/ui`)
+The guest house uses the same layout and components as the restaurant (Floresta's design system in `src/ui`)
 and changes the tokens, so it reads as a complement rather than a copy:
 
 - **Palette:** night indigo, brass and warm linen. No green except WhatsApp. Light mode is linen by day, dark mode a lamp-lit room.
@@ -25,7 +25,7 @@ and changes the tokens, so it reads as a complement rather than a copy:
 | accent-text | `#7F5A14` | `#E6C387` |
 | deep / on-deep / on-deep-accent | `#1B1D38` / `#F4EEE3` / `#E2BD78` | `#0D0C13` / `#F2EBE0` / `#E2BD78` |
 
-WhatsApp keeps its own green role tokens from `@floresta/ui` (see `packages/ui/PALETTES.md`).
+WhatsApp keeps its own green role tokens from `src/ui` (see `PALETTES.md`).
 
 ### Verified contrast (WCAG 2.2: ≥ 4.5 text, ≥ 3 UI)
 

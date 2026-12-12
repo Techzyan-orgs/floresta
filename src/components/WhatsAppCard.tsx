@@ -1,4 +1,4 @@
-import { WhatsAppIcon, cn } from "@floresta/ui";
+import { WhatsAppIcon, cn } from "@/ui";
 import { ArrowUpRight } from "lucide-react";
 import { contact } from "@/config/site";
 

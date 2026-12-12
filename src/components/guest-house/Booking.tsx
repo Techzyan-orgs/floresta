@@ -1,6 +1,6 @@
 "use client";
 
-import { Button, Modal, WhatsAppIcon, type ButtonVariantProps } from "@floresta/ui";
+import { Button, Modal, WhatsAppIcon, type ButtonVariantProps } from "@/ui";
 import { CalendarCheck } from "lucide-react";
 import { createContext, useContext, useState, type ReactNode } from "react";
 import { rooms } from "@/config/guest-house";
