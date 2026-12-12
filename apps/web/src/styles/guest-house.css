@@ -1,0 +1,74 @@
+/*
+ * Floresta Guest House palette and fonts.
+ * The layout and components are the shared Floresta design system (packages/ui); only the tokens change:
+ * night indigo, brass and warm linen (no green except WhatsApp), Cormorant Garamond with Jost.
+ * Same semantic token names as packages/ui. Contrast (WCAG 2.2) is listed in apps/web/THEME.md.
+ */
+
+[data-palette="guest-house"] {
+  /* Light: warm linen in daylight */
+  --canvas: #f6f1e7; --surface: #fffdf8; --surface-2: #ede5d6;
+  --ink: #1d1f33; --ink-muted: #4a4a5a; --ink-subtle: #5e5d69;
+  --line: #ddd3c1; --line-strong: #8a8170;
+  --brand: #263063; --brand-hover: #1d2450; --on-brand: #ffffff; --brand-text: #263063;
+  --brand-soft: #e4e2ef; --brand-soft-ink: #1d2450;
+  --accent: #7f5a14; --accent-hover: #664810; --on-accent: #ffffff; --accent-text: #7f5a14;
+  --accent-soft: #f3e7cc; --accent-soft-ink: #5f430c;
+  --deep: #1b1d38; --on-deep: #f4eee3; --on-deep-accent: #e2bd78; --ring: #263063;
+  --honey-chip: #f3e7cc; --honey-chip-ink: #5f430c;
+  --star: #9a6a12;
+  --leaf-far: #c9c6dc; --leaf-mid: #6d6f98; --leaf-near: #263063;
+  --blob-a: rgb(196 194 226 / 0.35); --blob-b: rgb(226 189 120 / 0.25);
+  --headline-from: #263063; --headline-to: #7f5a14;
+  --elev-card: 0 1px 2px rgb(29 31 51 / 0.06), 0 2px 8px rgb(29 31 51 / 0.05);
+  --elev-raised: 0 18px 40px -20px rgb(29 31 51 / 0.28);
+  --elev-overlay: 0 30px 70px -20px rgb(27 29 56 / 0.4);
+}
+
+/* Dark: a lamp-lit room at night */
+.dark[data-palette="guest-house"],
+.dark [data-palette="guest-house"] {
+  --canvas: #15131b; --surface: #1d1a24; --surface-2: #25212d;
+  --ink: #f2ebe0; --ink-muted: #bfb5a8; --ink-subtle: #9a9187;
+  --line: #332e3b; --line-strong: #736b78;
+  --brand: #b9bfee; --brand-hover: #d0d4f5; --on-brand: #151629; --brand-text: #c3c8f1;
+  --brand-soft: #272645; --brand-soft-ink: #d4d7f6;
+  --accent: #deb26a; --accent-hover: #e8c68c; --on-accent: #1b1408; --accent-text: #e6c387;
+  --accent-soft: #2c2416; --accent-soft-ink: #e6c387;
+  --deep: #0d0c13; --on-deep: #f2ebe0; --on-deep-accent: #e2bd78; --ring: #c3c8f1;
+  --honey-chip: #2c2416; --honey-chip-ink: #e6c387;
+  --star: #deb26a;
+  --leaf-far: #272645; --leaf-mid: #34335a; --leaf-near: #44437a;
+  --blob-a: rgb(52 51 100 / 0.4); --blob-b: rgb(127 90 20 / 0.2);
+  --headline-from: #c3c8f1; --headline-to: #e6c387;
+  --elev-card: 0 1px 2px rgb(0 0 0 / 0.3), 0 2px 8px rgb(0 0 0 / 0.25);
+  --elev-raised: 0 18px 40px -18px rgb(0 0 0 / 0.7);
+  --elev-overlay: 0 30px 70px -20px rgb(0 0 0 / 0.75);
+}
+
+/* Fonts for this site (next/font variables set on <html> in RootHtml). */
+@theme inline {
+  --font-sans: var(--font-jost), system-ui, sans-serif;
+  --font-display: var(--font-cormorant), Georgia, serif;
+}
+
+[data-palette="guest-house"] dialog::backdrop { background: rgb(13 12 19 / 0.6); }
+
+/*
+ * Background stars: a calm but visible twinkle (opacity with a small scale). Bright stars use a slightly larger
+ * scale so their glow swells. Duration, delay and opacity range are set per star in StarField;
+ * `motion-safe:` keeps it off under prefers-reduced-motion.
+ */
+@theme {
+  --animate-gh-twinkle: gh-twinkle 4s ease-in-out infinite;
+  --animate-gh-twinkle-bright: gh-twinkle-bright 5s ease-in-out infinite;
+
+  @keyframes gh-twinkle {
+    0%, 100% { opacity: var(--tw-lo, 0.2); transform: scale(0.85); }
+    50% { opacity: var(--tw-hi, 0.9); transform: scale(1); }
+  }
+  @keyframes gh-twinkle-bright {
+    0%, 100% { opacity: var(--tw-lo, 0.45); transform: scale(0.85); }
+    50% { opacity: var(--tw-hi, 1); transform: scale(1.2); }
+  }
+}
