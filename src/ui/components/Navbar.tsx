@@ -41,13 +41,31 @@ export function Navbar({
     if (!open) return;
     const onKey = (e: KeyboardEvent) => e.key === "Escape" && setOpen(false);
     window.addEventListener("keydown", onKey);
-    return () => window.removeEventListener("keydown", onKey);
+    // Like the booking dialog: the page behind stays put while the menu is open.
+    const { overflow } = document.documentElement.style;
+    document.documentElement.style.overflow = "hidden";
+    return () => {
+      window.removeEventListener("keydown", onKey);
+      document.documentElement.style.overflow = overflow;
+    };
   }, [open]);
 
   return (
+    <>
+    {/* Dims and blurs the page behind the open mobile menu, matching the booking dialog's backdrop. Tap to close.
+        A sibling of the header, since the header's own blur would trap a fixed child inside it. */}
+    {open ? (
+      <div
+        aria-hidden="true"
+        onClick={() => setOpen(false)}
+        className="nav-backdrop fixed inset-0 z-[55] bg-[rgb(13_12_19/0.6)] backdrop-blur-[4px] lg:hidden"
+      />
+    ) : null}
     <header
       className={cn(
-        "fixed inset-x-0 top-0 z-40 border-b transition-colors duration-200",
+        "fixed inset-x-0 top-0 border-b transition-colors duration-200",
+        // Above the backdrop and the phone action bar while the menu is open.
+        open ? "z-[60]" : "z-40",
         scrolled || open ? "border-line bg-canvas/85 backdrop-blur-md" : "border-transparent bg-canvas/40 backdrop-blur-sm",
       )}
     >
@@ -110,5 +128,6 @@ export function Navbar({
         </Container>
       </div>
     </header>
+    </>
   );
 }

@@ -30,8 +30,8 @@ const icons: Record<AmenityIcon, LucideIcon | typeof FrontDesk> = {
   restaurant: UtensilsCrossed,
 };
 
-/** Stagger index for the entrance: tiles arrive in a diagonal sweep (row + column). */
-const order = (i: number, cols = 3) => ({ "--i": Math.floor(i / cols) + (i % cols) }) as CSSProperties;
+/** Stagger index for the entrance: tiles arrive in a diagonal sweep (row + column); on phones, one after another (`--n`). */
+const order = (i: number, cols = 3) => ({ "--i": Math.floor(i / cols) + (i % cols), "--n": i }) as CSSProperties;
 
 /**
  * Amenities: a 3 × 3 grid of tiles (icon, title and two or three details each) beside a navy and brass Laundry card,
@@ -42,25 +42,30 @@ const order = (i: number, cols = 3) => ({ "--i": Math.floor(i / cols) + (i % col
 export function Amenities() {
   return (
     <Reveal className="gh-amenities grid gap-4 lg:grid-cols-12 lg:gap-6">
-      <ul className="grid grid-cols-2 gap-px overflow-hidden rounded-lg border border-line bg-line sm:grid-cols-3 lg:col-span-8">
+      <ul className="grid grid-cols-1 gap-px overflow-hidden rounded-lg border border-line bg-line sm:grid-cols-3 lg:col-span-8">
         {amenities.map((a, i) => {
           const Icon = icons[a.icon];
           return (
-            <li key={a.title} style={order(i)} className="gh-ri gh-tile group flex flex-col gap-3 bg-surface p-4 sm:flex-row sm:items-start sm:gap-4 sm:px-5 sm:py-4">
-              <span className="gh-tile-icon grid size-10 shrink-0 place-items-center rounded-md bg-brand-soft text-brand-soft-ink">
-                <Icon className="size-5" strokeWidth={1.75} aria-hidden="true" />
-              </span>
-              <div>
-                <h3 className="font-display text-base leading-snug text-ink sm:text-[1.0625rem]">{a.title}</h3>
-                <ul className="mt-1.5 space-y-0.5 text-[0.8125rem] leading-snug text-ink-muted">
-                  {a.points.map((pt) => (
-                    <li key={pt} className="flex gap-2">
-                      <span aria-hidden="true" className="mt-[0.55em] h-px w-2 shrink-0 bg-accent" />
-                      {pt}
-                    </li>
-                  ))}
-                </ul>
+            <li
+              key={a.title}
+              style={order(i)}
+              className="gh-ri gh-tile group grid grid-cols-[minmax(0,8.25rem)_1fr] items-center gap-x-4 bg-surface p-4 sm:grid-cols-[2.5rem_1fr] sm:grid-rows-[auto_1fr] sm:items-start sm:px-5 sm:py-4"
+            >
+              {/* Phone: icon and heading on the left, details on the right. Wider: icon, then heading over details. */}
+              <div className="flex flex-col items-start gap-2 sm:contents">
+                <span className="gh-tile-icon grid size-10 shrink-0 place-items-center rounded-md bg-brand-soft text-brand-soft-ink sm:row-span-2">
+                  <Icon className="size-5" strokeWidth={1.75} aria-hidden="true" />
+                </span>
+                <h3 className="font-display text-[0.9375rem] leading-snug text-ink sm:text-[1.0625rem]">{a.title}</h3>
               </div>
+              <ul className="space-y-0.5 border-l border-line pl-3 text-[0.8125rem] leading-snug text-ink-muted sm:col-start-2 sm:mt-1.5 sm:border-l-0 sm:pl-0">
+                {a.points.map((pt) => (
+                  <li key={pt} className="flex gap-2">
+                    <span aria-hidden="true" className="mt-[0.55em] h-px w-2 shrink-0 bg-accent" />
+                    {pt}
+                  </li>
+                ))}
+              </ul>
             </li>
           );
         })}

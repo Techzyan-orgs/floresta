@@ -29,6 +29,10 @@ export function RootHtml({ children }: { children: ReactNode }) {
     >
       <head>
         <ThemeScript />
+        {/* Without JavaScript the hero doors could never be opened, so leave them out. */}
+        <noscript>
+          <style>{`.gh-doors{display:none!important}`}</style>
+        </noscript>
         {/* Hero entrance plays once per visit: later page views in the same tab session skip it (styles/guest-house.css). */}
         <script
           dangerouslySetInnerHTML={{

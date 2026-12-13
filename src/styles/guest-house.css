@@ -177,6 +177,13 @@
   }
 }
 
+/* The doors (and the photo settling behind them) wait, closed, until HeroDoorsTrigger marks the photo as on screen. */
+.gh-hero figure:not([data-doors="open"]) :is(.gh-doors, .gh-door, .gh-settle),
+.gh-hero figure:not([data-doors="open"]) .gh-doors::before,
+.gh-hero figure:not([data-doors="open"]) .gh-door::after {
+  animation-play-state: paused !important;
+}
+
 @keyframes gh-rise { from { opacity: 0; transform: translateY(12px); } }
 @keyframes gh-rise-move { from { transform: translateY(14px); } }
 @keyframes gh-settle { from { transform: scale(1.08); } }
@@ -345,4 +352,17 @@
   transform: translateY(-50%);
   background: rgb(255 255 255 / var(--meteor-o, 1));
   box-shadow: 0 0 6px 2px rgb(255 240 210 / calc(0.6 * var(--meteor-o, 1))), 0 0 14px 4px rgb(226 189 120 / calc(0.25 * var(--meteor-o, 1)));
+}
+
+/* Mobile menu backdrop (ui/components/Navbar.tsx) fades in. */
+@media (prefers-reduced-motion: no-preference) {
+  .nav-backdrop { animation: gh-fade 200ms ease-out both; }
+}
+@keyframes gh-fade { from { opacity: 0; } }
+
+/* Phones: amenities are one list, so they arrive one after another. */
+@media (max-width: 639.98px) {
+  .gh-amenities[data-reveal="shown"] .gh-tile { animation-delay: calc(var(--n, 0) * 70ms); }
+  .gh-amenities[data-reveal="shown"] .gh-tile .gh-tile-icon { animation-delay: calc(var(--n, 0) * 70ms + 200ms); }
+  .gh-amenities[data-reveal="shown"] .gh-laundry { animation-delay: 0ms; }
 }

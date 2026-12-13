@@ -41,7 +41,7 @@ export function Gallery() {
 
   return (
     <>
-      <div role="tablist" aria-label="Filter photos" className="-mx-4 mb-8 flex gap-2 overflow-x-auto px-4 pb-1 sm:mx-0 sm:px-0">
+      <div role="tablist" aria-label="Filter photos" className="-mx-4 mb-8 flex gap-2 overflow-x-auto px-4 pb-3 sm:mx-0 sm:px-0 sm:pb-1">
         {tabs.map((t) => (
           <button
             key={t}

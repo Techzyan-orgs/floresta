@@ -3,6 +3,7 @@ import Image from "next/image";
 import type { CSSProperties, ReactNode } from "react";
 import { Crescent, Star4, StarField } from "./ornaments/Ornaments";
 import { ShootingStars } from "./ornaments/ShootingStars";
+import { HeroDoorsTrigger } from "./HeroDoorsTrigger";
 
 /** Entrance delay for one hero line (read by `.gh-rise` in styles/guest-house.css). */
 const delay = (ms: number) => ({ "--gh-d": `${ms}ms` }) as CSSProperties;
@@ -143,6 +144,7 @@ export function Hero({
             </figcaption>
             <ArchDoors />
           </div>
+          <HeroDoorsTrigger />
         </figure>
       </div>
     </section>
