@@ -17,7 +17,7 @@ const link = "text-on-deep/85 underline-offset-4 transition hover:text-on-deep h
  */
 export function GuestHouseFooter({ whatsappHref }: { whatsappHref: string }) {
   return (
-    <footer className="relative overflow-hidden bg-deep pt-6 text-on-deep sm:pt-16 md:pt-20">
+    <footer className="relative overflow-hidden bg-deep pt-10 text-on-deep sm:pt-16 md:pt-20">
       <div aria-hidden="true" className="pointer-events-none absolute inset-0 overflow-hidden">
         <StarField count={50} seed={11} aspect={3} />
         <ShootingStars />
@@ -25,11 +25,10 @@ export function GuestHouseFooter({ whatsappHref }: { whatsappHref: string }) {
 
       <Container className="relative">
         <div className="flex flex-col items-center text-center">
-          <ScrollTopLink aria-label="Floresta Restaurant & Guest House, back to top" className="hidden rounded-md sm:block">
-            <LogoLockup className="w-36 sm:w-60" />
+          <ScrollTopLink aria-label="Floresta Restaurant & Guest House, back to top" className="rounded-md">
+            <LogoLockup className="w-48 sm:w-60" />
           </ScrollTopLink>
-          {/* Phones: the navbar already shows the logo, so the footer opens with the line alone to fit on one screen. */}
-          <p className="max-w-md font-accent text-base italic text-on-deep/80 sm:mt-6 sm:font-sans sm:text-sm sm:not-italic sm:text-on-deep/75">
+          <p className="mt-4 max-w-md font-accent text-base italic text-on-deep/80 sm:mt-6 sm:font-sans sm:text-sm sm:not-italic sm:text-on-deep/75">
             Calm AC rooms in Baguiati, Kolkata, near Dum Dum Airport, in the same building as Floresta restaurant.
           </p>
         </div>
