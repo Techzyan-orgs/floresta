@@ -8,7 +8,7 @@ const rand = (min: number, max: number) => min + Math.random() * (max - min);
 /**
  * Rare, random shooting stars for a night sky (decorative, aria-hidden).
  * One meteor at a time, every `minGap`–`maxGap` seconds (5–10s by default), from a random point in the upper part of the area,
- * on a shallow random downward path. Each one flares and fades over 1–2s with a tapering tail and a soft glowing
+ * on a shallow random downward path. Each one flares and fades over 3–5s with a tapering tail and a soft glowing
  * head, and about one in four is a faint short streak, like real meteors. Web Animations only (transform and opacity).
  * Off with reduced motion, and paused while the sky is off screen or the tab is hidden.
  */
@@ -47,8 +47,8 @@ export function ShootingStars({
       const fromLeft = Math.random() < 0.5;
       const angle = rand(14, 38); // degrees below horizontal
       const length = (faint ? rand(50, 90) : rand(110, 200)) * Math.min(1, width / 900 + 0.35);
-      const distance = (faint ? rand(180, 300) : rand(380, 620)) * Math.min(1, width / 900 + 0.35);
-      const duration = faint ? rand(1000, 1400) : rand(1500, 2000);
+      const distance = (faint ? rand(320, 480) : rand(560, 860)) * Math.min(1, width / 900 + 0.35);
+      const duration = faint ? rand(3000, 3800) : rand(3500, 5000);
       const x = fromLeft ? rand(0.05, 0.6) * width : rand(0.4, 0.95) * width;
       const y = rand(0.04, 0.45) * height;
 
