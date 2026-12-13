@@ -137,7 +137,7 @@ export function GuestHousePage() {
           <GhHeader
             overline="Amenities"
             title="Everything for a comfortable stay"
-            lead="AC rooms with attached bathrooms, smart TV, Wi-Fi and daily housekeeping in Baguiati, near Dum Dum Airport."
+            lead="AC rooms in Baguiati near Dum Dum Airport, with the essentials covered."
           />
           <Amenities />
         </GhSection>

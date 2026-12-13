@@ -284,3 +284,39 @@
   }
   .gh-faq details[open]::details-content { block-size: auto; }
 }
+
+/*
+ * Amenities (components/guest-house/Amenities.tsx + Reveal.tsx). Reveal sets data-reveal="hidden" only when JS runs,
+ * motion is allowed and the block starts below the fold, then "shown" once it scrolls in. `--i` staggers each item.
+ */
+.gh-amenities[data-reveal="hidden"] .gh-ri { opacity: 0; }
+.gh-amenities[data-reveal="shown"] .gh-ri {
+  animation: gh-rise 700ms cubic-bezier(0.2, 0.7, 0.2, 1) calc(var(--i, 0) * 90ms) both;
+}
+.gh-amenities[data-reveal="shown"] .gh-tile-icon {
+  animation: gh-pop 600ms cubic-bezier(0.3, 1.4, 0.5, 1) calc(var(--i, 0) * 90ms + 200ms) both;
+}
+.gh-amenities[data-reveal="shown"] .gh-laundry {
+  animation: gh-slide-in 900ms cubic-bezier(0.2, 0.7, 0.2, 1) 250ms both;
+}
+.gh-amenities[data-reveal="shown"] .gh-laundry-shirt {
+  transform-origin: 50% 8%;
+  animation: gh-swing 1600ms ease-in-out 900ms both;
+}
+@keyframes gh-pop { from { transform: scale(0.6); opacity: 0; } }
+@keyframes gh-slide-in { from { opacity: 0; transform: translateX(28px); } }
+@keyframes gh-swing {
+  0% { transform: rotate(0); }
+  20% { transform: rotate(-10deg); }
+  45% { transform: rotate(7deg); }
+  70% { transform: rotate(-3deg); }
+  100% { transform: rotate(0); }
+}
+
+/* Hover: the tile warms and its icon turns brass and lifts a little. */
+.gh-tile { transition: background-color 250ms; }
+.gh-tile-icon { transition: background-color 250ms, color 250ms, transform 250ms cubic-bezier(0.2, 0.7, 0.2, 1); }
+@media (hover: hover) {
+  .gh-tile:hover { background-color: color-mix(in srgb, var(--accent-soft) 45%, var(--surface)); }
+  .gh-tile:hover .gh-tile-icon { background-color: var(--accent-soft); color: var(--accent-soft-ink); transform: translateY(-2px) rotate(-4deg); }
+}

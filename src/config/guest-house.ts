@@ -86,15 +86,15 @@ export const rooms: Room[] = [
  * `icon` names a lucide icon mapped in the page. Also feeds amenityFeature in the structured data.
  */
 export const amenities = [
-  { icon: "ac", title: "Air-conditioned rooms", text: "Split AC in every room." },
-  { icon: "bath", title: "Attached bathrooms", text: "Your own, never shared." },
-  { icon: "geyser", title: "Geyser hot water", text: "Hot water in every bathroom." },
-  { icon: "tv", title: "Smart TV", text: "A smart TV in every room." },
-  { icon: "wifi", title: "Wi-Fi", text: "For work, calls and streaming." }, // TODO: confirm free / speed
-  { icon: "housekeeping", title: "Daily housekeeping", text: "Fresh linen and a tidy room." },
-  { icon: "cctv", title: "CCTV security", text: "Monitored entrance and corridors." },
-  { icon: "desk", title: "Staffed front desk", text: "Help in Bangla, Hindi or English." },
-  { icon: "restaurant", title: "Restaurant downstairs", text: "Floresta restaurant on the 1st floor." },
+  { icon: "ac", title: "Air-conditioning", points: ["Split AC in every room", "Cool all summer long"] },
+  { icon: "bath", title: "Attached bathrooms", points: ["Your own, never shared", "Toiletries on request", "Shower and wash basin"] }, // TODO: confirm toiletries
+  { icon: "geyser", title: "Geyser hot water", points: ["In every bathroom", "Hot water all year"] },
+  { icon: "tv", title: "Smart TV", points: ["In every room", "Your shows after a long day"] },
+  { icon: "wifi", title: "Wi-Fi", points: ["Work and video calls", "Streaming in your room"] }, // TODO: confirm free / speed
+  { icon: "housekeeping", title: "Daily housekeeping", points: ["Fresh towels", "Fresh linen", "Room tidied every day"] },
+  { icon: "cctv", title: "CCTV security", points: ["Entrance and corridors", "Watched from the front desk"] },
+  { icon: "desk", title: "Front desk", points: ["Simple ID check-in", "Bangla, Hindi or English", "Help with cabs"] },
+  { icon: "restaurant", title: "Restaurant downstairs", points: ["1st floor, same building", "Breakfast and dinner"] },
 ] as const;
 
 export type AmenityIcon = (typeof amenities)[number]["icon"];
