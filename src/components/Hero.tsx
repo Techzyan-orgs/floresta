@@ -1,7 +1,7 @@
 import { Chip } from "@/ui";
 import Image from "next/image";
 import type { CSSProperties, ReactNode } from "react";
-import { Crescent, StarField } from "./ornaments/Ornaments";
+import { Crescent, Star4, StarField } from "./ornaments/Ornaments";
 
 /** Entrance delay for one hero line (read by `.gh-rise` in styles/guest-house.css). */
 const delay = (ms: number) => ({ "--gh-d": `${ms}ms` }) as CSSProperties;
@@ -29,6 +29,34 @@ function Flourish() {
   );
 }
 
+/** One door leaf: lacquered navy with brass mouldings, a brass star medallion in the upper panel and a long brass pull by the seam. */
+function DoorLeaf({ side }: { side: "left" | "right" }) {
+  return (
+    <div className={`gh-door gh-door-${side}`}>
+      <div className="gh-door-panel gh-door-panel-top">
+        <span className="gh-door-medallion">
+          <Star4 className="size-4 text-[#e2c07c]" />
+        </span>
+      </div>
+      <div className="gh-door-panel gh-door-panel-bottom" />
+      <span className="gh-door-pull" />
+    </div>
+  );
+}
+
+/**
+ * Double doors filling the arch. They swing inward on load to show the photo (`.gh-doors` in styles/guest-house.css)
+ * and are not rendered at all with reduced motion or after the first view in a tab session.
+ */
+function ArchDoors() {
+  return (
+    <div aria-hidden="true" className="gh-doors">
+      <DoorLeaf side="left" />
+      <DoorLeaf side="right" />
+    </div>
+  );
+}
+
 /**
  * §9.7 Hero:
  * 7/12 copy (badges, headline with one italic phrase, lead, 3 CTAs, proof row) and a 5/12 image card.
@@ -36,7 +64,7 @@ function Flourish() {
  * and a softly arched top on the photo.
  *
  * Motion (styles/guest-house.css, "Hero entrance"), once per visit and off under prefers-reduced-motion:
- * the arch fills from the bottom up while the photo settles, the copy rises line by line, the brass swash draws
+ * a pair of navy and brass doors swings inward inside the arch while the photo settles behind them, the copy rises line by line, the brass swash draws
  * under the italic phrase, the crescent lifts with a soft glow, and the photo drifts inside its arch on scroll.
  */
 export function Hero({
@@ -91,14 +119,14 @@ export function Hero({
         <figure className="relative lg:col-span-5">
           <Crescent className="gh-crescent absolute -right-2 -top-8 z-10 size-9 text-accent-text sm:-right-5" />
           <div className="relative aspect-4/3 overflow-hidden rounded-lg rounded-t-[8rem] border border-line bg-surface-2 shadow-overlay lg:aspect-4/5 lg:rounded-t-[12rem]">
-            {/* Arch reveal (clip) > scroll depth (taller layer that drifts down) > settle (image scale). */}
-            <div className="gh-arch absolute inset-0">
+            {/* Scroll depth (taller layer that drifts down) > settle (image scale); the doors sit on top. */}
+            <div className="absolute inset-0">
               <div className="gh-depth absolute inset-x-0 -top-[10%] bottom-0">
                 <Image src={image.src} alt={image.alt} fill priority sizes="(min-width: 1024px) 40vw, 100vw" className="gh-settle object-cover" />
               </div>
               <div className="absolute inset-0 bg-linear-to-t from-deep/75 via-deep/0 via-45% to-transparent" />
             </div>
-            <figcaption className="gh-rise absolute inset-x-0 bottom-0 flex items-end justify-between gap-4 p-5" style={delay(950)}>
+            <figcaption className="gh-rise absolute inset-x-0 bottom-0 flex items-end justify-between gap-4 p-5" style={delay(1250)}>
               <div>
                 <p className="text-overline text-on-deep-accent">{image.tag}</p>
                 <p className="mt-1 font-display text-2xl font-medium text-on-deep">{image.title}</p>
@@ -110,6 +138,7 @@ export function Hero({
                 </Chip>
               ) : null}
             </figcaption>
+            <ArchDoors />
           </div>
         </figure>
       </div>
