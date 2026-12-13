@@ -30,6 +30,7 @@ import { Star4, StarField } from "@/components/ornaments/Ornaments";
 import { hero, highlights, hours, rooms } from "@/config/guest-house";
 import { contact, frontDeskLines, whatsappLink } from "@/config/site";
 import { BookButton, BookingProvider } from "./Booking";
+import { Faq } from "./Faq";
 import { Gallery } from "./Gallery";
 import { BrandMark } from "./BrandMark";
 import { GuestHouseFooter } from "./GuestHouseFooter";
@@ -251,6 +252,33 @@ export function GuestHousePage() {
               </ButtonLink>
             </div>
           </Card>
+        </GhSection>
+
+        {/* FAQ: answers for first-time and overseas guests, then a nudge to ask on WhatsApp */}
+        <GhSection id="faq" tone="surface-2">
+          <div className="grid gap-10 lg:grid-cols-12 lg:gap-12">
+            <div className="lg:col-span-4">
+              <GhHeader
+                overline="FAQ"
+                title="Questions before you come"
+                lead="For first visits, family trips and guests coming to Kolkata for treatment."
+                className="mb-6 md:mb-6"
+              />
+              <WhatsAppCard
+                href={whatsappLink("Hi Floresta Guest House! I have a question about staying with you.")}
+                text="Didn't find your answer? Ask us on WhatsApp in Bangla, Hindi or English."
+                className="hidden lg:block"
+              />
+            </div>
+            <div className="lg:col-span-8">
+              <Faq />
+              <WhatsAppCard
+                href={whatsappLink("Hi Floresta Guest House! I have a question about staying with you.")}
+                text="Didn't find your answer? Ask us on WhatsApp in Bangla, Hindi or English."
+                className="mt-8 lg:hidden"
+              />
+            </div>
+          </div>
         </GhSection>
 
         {/* LocationContact parity */}

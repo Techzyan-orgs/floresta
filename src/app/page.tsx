@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import { GuestHousePage } from "@/components/guest-house/GuestHousePage";
-import { hours, rooms } from "@/config/guest-house";
+import { faqs, hours, rooms } from "@/config/guest-house";
 import { contact, siteUrl } from "@/config/site";
 
 export const metadata: Metadata = {
@@ -37,10 +37,17 @@ const jsonLd = {
   containsPlace: rooms.map((r) => ({ "@type": "HotelRoom", name: r.name, description: r.summary })),
 };
 
+const faqJsonLd = {
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  mainEntity: faqs.map((f) => ({ "@type": "Question", name: f.q, acceptedAnswer: { "@type": "Answer", text: f.a } })),
+};
+
 export default function Page() {
   return (
     <>
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd).replace(/</g, "\\u003c") }} />
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(faqJsonLd).replace(/</g, "\\u003c") }} />
       <GuestHousePage />
     </>
   );

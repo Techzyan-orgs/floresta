@@ -130,3 +130,41 @@ export const gallery: Photo[] = [
 ];
 
 export const galleryCategories: GalleryCategory[] = ["Rooms", "Bathrooms", "Spaces", "Dining"];
+
+/**
+ * FAQ (GuestHousePage, before Location & contact) and the FAQPage structured data in app/page.tsx.
+ * Plain-text answers so the same copy feeds both. Only facts the site already states; TODOs need the owner.
+ */
+export type Faq = { q: string; a: string };
+
+export const faqs: Faq[] = [
+  {
+    q: "I'm from Bangladesh and have come to Kolkata for medical treatment. Can I stay here?",
+    a: "Yes, you're very welcome. We host guests from Bangladesh, including patients and the family members travelling with them. Please carry your passport and a valid Indian visa for every guest; we register foreign guests at check-in as Indian law requires. Our front desk speaks Bangla, so just WhatsApp us your dates and we'll help you plan your stay.",
+  },
+  {
+    // TODO: confirm with the owner whether long stays get a special rate.
+    q: "Can I stay for a few weeks while treatment continues?",
+    a: "Yes. Longer stays are welcome. Send us your dates on WhatsApp and we'll tell you which rooms are free and share the rate for your stay.",
+  },
+  {
+    q: "What documents do I need at check-in?",
+    a: "Every adult guest needs a valid government photo ID. Indian guests can bring an Aadhaar card, passport, voter ID or driving licence. Guests from other countries, including Bangladesh, need a passport and a valid Indian visa.",
+  },
+  {
+    q: "What are the check-in and check-out times?",
+    a: `Check-in is from ${hours.checkIn} and check-out is by ${hours.checkOut}. If you arrive early or leave late, message us and we'll do our best to help.`,
+  },
+  {
+    q: "How many guests can stay in one room?",
+    a: "Our Deluxe Double rooms are for 2 guests. Our Family Rooms take 3 to 4 guests, which suits families or a patient travelling with relatives.",
+  },
+  {
+    q: "Is food available?",
+    a: "Yes. Floresta restaurant is on the 1st floor of the same building, so breakfast and dinner are just downstairs.",
+  },
+  {
+    q: "How do I book a room?",
+    a: "Tap Book a room on this page, message us on WhatsApp or call the front desk. We speak Bangla, Hindi and English.",
+  },
+];
