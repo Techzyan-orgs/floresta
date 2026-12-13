@@ -1,7 +1,7 @@
 /*
  * Floresta Guest House palette and fonts.
  * The layout and components are the shared Floresta design system (src/ui); only the tokens change:
- * night indigo, brass and warm linen (no green except WhatsApp), Cormorant Garamond with Jost.
+ * night indigo, brass and warm linen (no green except WhatsApp), Marcellus and EB Garamond italic (after the logo) with Source Sans 3.
  * Same semantic token names as src/ui. Contrast (WCAG 2.2) is listed in THEME.md.
  */
 
@@ -48,9 +48,21 @@
 
 /* Fonts for this site (next/font variables set on <html> in RootHtml). */
 @theme inline {
-  --font-sans: var(--font-jost), system-ui, sans-serif;
-  --font-display: var(--font-cormorant), Georgia, serif;
+  --font-sans: var(--font-source-sans), system-ui, sans-serif;
+  --font-display: var(--font-marcellus), Georgia, serif;
+  --font-accent: var(--font-garamond), Georgia, serif;
 }
+
+/* Marcellus has one weight; overlines are set in it with wide tracking, like the logo's capitals. */
+[data-palette="guest-house"] {
+  --heading-weight: 400;
+  --overline-weight: 600;
+  --overline-tracking: 0.2em;
+}
+[data-palette="guest-house"] :is(.text-display, .text-h1, .text-h2, .text-h3, .text-h4) { letter-spacing: 0; }
+[data-palette="guest-house"] .text-overline { font-family: var(--font-display); font-weight: 400; }
+/* Italic accents always come from the Garamond italic, never a slanted Marcellus. */
+[data-palette="guest-house"] :is(em, i, .italic) { font-family: var(--font-accent); font-style: italic; }
 
 [data-palette="guest-house"] dialog::backdrop { background: rgb(13 12 19 / 0.6); }
 
@@ -71,4 +83,42 @@
     0%, 100% { opacity: var(--tw-lo, 0.45); transform: scale(0.85); }
     50% { opacity: var(--tw-hi, 1); transform: scale(1.2); }
   }
+}
+
+/*
+ * Floresta Restaurant call-to-action. It wears the restaurant's own forest green with a gold edge, so it stands
+ * apart from the guest house's navy and brass, and a slow light sweep crosses it every few seconds.
+ * The sweep is skipped under prefers-reduced-motion.
+ */
+@utility restaurant-cta {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  background-color: #2c6243;
+  color: #f4eee3;
+  border: 1px solid rgb(232 184 90 / 0.6);
+  box-shadow: 0 6px 18px -8px rgb(21 47 33 / 0.6), inset 0 1px 0 rgb(255 255 255 / 0.08);
+  transition: background-color 200ms, border-color 200ms, box-shadow 200ms, transform 200ms;
+  &:hover {
+    background-color: #234e36;
+    border-color: #e8b85a;
+    box-shadow: 0 0 0 3px rgb(232 184 90 / 0.22), 0 10px 24px -10px rgb(21 47 33 / 0.7);
+  }
+  &::after {
+    content: "";
+    position: absolute;
+    inset: -2px auto -2px -40%;
+    width: 35%;
+    z-index: -1;
+    transform: skewX(-20deg) translateX(-150%);
+    background: linear-gradient(90deg, transparent, rgb(255 236 190 / 0.28), transparent);
+    pointer-events: none;
+  }
+  @media (prefers-reduced-motion: no-preference) {
+    &::after { animation: gh-sheen 5.5s ease-in-out 1.5s infinite; }
+  }
+}
+@keyframes gh-sheen {
+  0% { transform: skewX(-20deg) translateX(-150%); }
+  35%, 100% { transform: skewX(-20deg) translateX(520%); }
 }

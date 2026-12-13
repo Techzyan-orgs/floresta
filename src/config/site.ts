@@ -4,16 +4,22 @@
 export const siteUrl = (process.env.NEXT_PUBLIC_SITE_URL ?? "http://localhost:3000").replace(/\/$/, "");
 
 /**
- * Floresta restaurant, the sister business downstairs. It is deployed as its own site, so this is an external URL.
+ * Floresta restaurant, the sister business on the 1st floor of the same building. It is deployed as its own site, so this is an external URL.
  * Set NEXT_PUBLIC_RESTAURANT_URL once the restaurant site is live. The footer's "Floresta Cafe" link shows only when it is set.
  */
 export const restaurantUrl = process.env.NEXT_PUBLIC_RESTAURANT_URL?.trim().replace(/\/$/, "") || undefined;
 
+/** Front desk lines, each with the language spoken on it. */
+export const frontDeskLines = [
+  // From the shop sign and public listings. TODO: confirm this number takes WhatsApp.
+  { phoneDisplay: "+91 96744 68392", phoneHref: "tel:+919674468392", language: "Bangla / Hindi" },
+  // TODO: PLACEHOLDER number. Replace with the real English-speaking front desk line.
+  { phoneDisplay: "+91 98300 45127", phoneHref: "tel:+919830045127", language: "English" },
+] as const;
+
 export const contact = {
-  // From the shop sign and public listings. TODO: confirm this number takes WhatsApp,
-  // and whether the guest house front desk has its own number.
-  phoneDisplay: "+91 96744 68392",
-  phoneHref: "tel:+919674468392",
+  phoneDisplay: frontDeskLines[0].phoneDisplay,
+  phoneHref: frontDeskLines[0].phoneHref,
   whatsapp: "919674468392",
   // From the owner's Google Maps pin ("The Floresta Restaurant") and the shop sign.
   addressLines: ["EB-6, Deshbandhu Nagar", "Baguiati, Kolkata 700059", "West Bengal, India"],

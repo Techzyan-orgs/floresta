@@ -66,7 +66,7 @@ export function Gallery() {
             <button
               type="button"
               onClick={() => setIndex(i)}
-              className="group relative block size-full min-h-40 overflow-hidden rounded-2xl bg-surface-2 sm:min-h-48"
+              className="group relative block size-full min-h-40 overflow-hidden rounded-md bg-surface-2 sm:min-h-48"
               aria-label={`Open photo: ${p.alt}`}
             >
               <Image
@@ -90,7 +90,7 @@ export function Gallery() {
         onClose={() => setIndex(null)}
         onClick={(e) => e.target === dialog.current && setIndex(null)}
         aria-label="Photo viewer"
-        className="m-auto max-h-[90dvh] w-11/12 max-w-5xl overflow-hidden rounded-3xl bg-deep p-0 text-on-deep shadow-overlay"
+        className="m-auto max-h-[90dvh] w-11/12 max-w-5xl overflow-hidden rounded-lg bg-deep p-0 text-on-deep shadow-overlay"
       >
         {current ? (
           <figure className="relative">
@@ -103,13 +103,13 @@ export function Gallery() {
                 {(index ?? 0) + 1} / {items.length}
               </span>
             </figcaption>
-            <button type="button" onClick={() => setIndex(null)} aria-label="Close photo viewer" className="absolute right-3 top-3 grid size-11 place-items-center rounded-xl bg-deep/70 hover:bg-deep">
+            <button type="button" onClick={() => setIndex(null)} aria-label="Close photo viewer" className="absolute right-3 top-3 grid size-11 place-items-center rounded-md bg-deep/70 hover:bg-deep">
               <X className="size-5" />
             </button>
-            <button type="button" onClick={() => step(-1)} aria-label="Previous photo" className="absolute left-3 top-1/2 grid size-11 -translate-y-1/2 place-items-center rounded-xl bg-deep/70 hover:bg-deep">
+            <button type="button" onClick={() => step(-1)} aria-label="Previous photo" className="absolute left-3 top-1/2 grid size-11 -translate-y-1/2 place-items-center rounded-md bg-deep/70 hover:bg-deep">
               <ChevronLeft className="size-5" />
             </button>
-            <button type="button" onClick={() => step(1)} aria-label="Next photo" className="absolute right-3 top-1/2 grid size-11 -translate-y-1/2 place-items-center rounded-xl bg-deep/70 hover:bg-deep">
+            <button type="button" onClick={() => step(1)} aria-label="Next photo" className="absolute right-3 top-1/2 grid size-11 -translate-y-1/2 place-items-center rounded-md bg-deep/70 hover:bg-deep">
               <ChevronRight className="size-5" />
             </button>
           </figure>

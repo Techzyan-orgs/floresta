@@ -1,17 +1,12 @@
 import {
   ButtonLink,
   Card,
-  CheckList,
-  Chip,
-  Footer,
   MobileAction,
   MobileActionBar,
   Navbar,
   Section,
   SectionHeader,
-  StatusPill,
   WhatsAppIcon,
-  Wordmark,
 } from "@/ui";
 import {
   ArrowRight,
@@ -23,8 +18,6 @@ import {
   LogOut,
   MapPin,
   Phone,
-  ShieldCheck,
-  ShowerHead,
   Star,
   UtensilsCrossed,
 } from "lucide-react";
@@ -33,14 +26,19 @@ import type { ComponentProps } from "react";
 import { Hero } from "@/components/Hero";
 import { MapCard } from "@/components/MapCard";
 import { WhatsAppCard } from "@/components/WhatsAppCard";
-import { Crescent, Star4, StarField } from "@/components/ornaments/Ornaments";
+import { Star4, StarField } from "@/components/ornaments/Ornaments";
 import { hero, highlights, hours, rooms } from "@/config/guest-house";
-import { contact, restaurantHref, restaurantUrl, whatsappLink } from "@/config/site";
+import { contact, frontDeskLines, whatsappLink } from "@/config/site";
 import { BookButton, BookingProvider } from "./Booking";
 import { Gallery } from "./Gallery";
+import { BrandMark } from "./BrandMark";
+import { GuestHouseFooter } from "./GuestHouseFooter";
+import { ScrollTopLink } from "./ScrollTopLink";
+import { RestaurantLink, navActionClass } from "./RestaurantLink";
 import { RoomCard } from "./RoomCard";
 
-const icons = { BedDouble, ShowerHead, ShieldCheck, UtensilsCrossed } as const;
+/** Solid brass "Book a room" in the navbar, matched to the outlined restaurant link. */
+const navBook = `${navActionClass} shadow-none`;
 const waHello = whatsappLink("Hi Floresta Guest House! I'd like to know about room availability.");
 
 /** Shared Section without the restaurant's leafy edge; a hairline separates sections instead. */
@@ -51,36 +49,28 @@ function GhSection(props: ComponentProps<typeof Section>) {
 function GhHeader(props: ComponentProps<typeof SectionHeader>) {
   return <SectionHeader mark={<Star4 className="size-2.5 text-accent-text" />} {...props} />;
 }
-const moon = <Crescent className="size-4" />;
 
 export function GuestHousePage() {
   return (
     <BookingProvider>
       <Navbar
         brand={
-          <a href="/" aria-label="Floresta Guest House home">
-            <Wordmark suffix="Guest House" icon={moon} />
-          </a>
+          <ScrollTopLink aria-label="Floresta Guest House, back to top">
+            <BrandMark />
+          </ScrollTopLink>
         }
-        status={<StatusPill label={hours.frontDesk} meta={hours.frontDeskMeta} />}
         links={[
           { href: "#rooms", label: "Rooms" },
           { href: "#amenities", label: "Amenities" },
           { href: "#gallery", label: "Gallery" },
           { href: "#location", label: "Contact" },
         ]}
-        actions={
-          <ButtonLink href={restaurantHref} variant="accent" target="_blank" rel="noopener" className="hidden md:inline-flex">
-            <UtensilsCrossed aria-hidden="true" /> Floresta Restaurant
-          </ButtonLink>
-        }
-        cta={<BookButton />}
+        actions={<RestaurantLink shortOnLaptop className="hidden md:inline-flex" />}
+        cta={<BookButton variant="accent" className={navBook} />}
         mobileCta={
           <div className="flex flex-col gap-2">
-            <ButtonLink href={restaurantHref} variant="accent" target="_blank" rel="noopener" className="w-full">
-              <UtensilsCrossed aria-hidden="true" /> Floresta Restaurant
-            </ButtonLink>
-            <BookButton className="w-full" />
+            <RestaurantLink className="w-full md:hidden" />
+            <BookButton variant="accent" className={`${navBook} w-full`} />
           </div>
         }
       />
@@ -89,12 +79,10 @@ export function GuestHousePage() {
         <Hero
           badges={
             <>
-              <Chip tone="outline">
-                <Crescent /> A calm guest house in Kolkata
-              </Chip>
-              <span className="xl:hidden">
-                <StatusPill label={hours.frontDesk} meta={hours.frontDeskMeta} />
-              </span>
+              <p className="flex items-center gap-3 text-overline text-brand-text">
+                <span aria-hidden="true" className="h-px w-8 bg-current" />
+                Guest house · Baguiati, Kolkata
+              </p>
             </>
           }
           headline="Sleep well,"
@@ -102,7 +90,7 @@ export function GuestHousePage() {
           lead={
             <>
               <strong className="font-semibold text-ink">Rest easy upstairs.</strong> Calm, air-conditioned rooms with private
-              bathrooms, a friendly front desk, and the Floresta cafe just downstairs for breakfast and dinner.
+              bathrooms, a friendly front desk, and Floresta restaurant on the 1st floor for breakfast and dinner.
             </>
           }
           ctas={
@@ -125,41 +113,45 @@ export function GuestHousePage() {
                 <LogOut aria-hidden="true" /> Check-out {hours.checkOut}
               </span>
               <span className="inline-flex items-center gap-2">
-                <UtensilsCrossed aria-hidden="true" /> Floresta cafe downstairs
+                <UtensilsCrossed aria-hidden="true" /> Restaurant on the 1st floor
               </span>
             </>
           }
           image={{ src: hero.image, alt: hero.imageAlt, tag: hero.tag, title: hero.title, chipLabel: hero.chipLabel, chipValue: hero.chipValue }}
         />
 
-        {/* QuickHighlights parity */}
+        {/* QuickHighlights parity: numbered columns split by hairlines instead of four identical cards */}
         <GhSection id="amenities" tone="surface-2">
-          <GhHeader overline="Why stay with us" title="Everything you need for a restful stay" />
-          <ul className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4 lg:gap-6">
-            {highlights.map((h) => {
-              const Icon = icons[h.icon];
-              return (
-                <li key={h.title} className="group">
-                  <Card className="relative flex h-full flex-col overflow-hidden p-5 transition duration-300 ease-base group-hover:-translate-y-1 group-hover:border-brand/40 group-hover:shadow-raised">
-                    {/* Accent rule that grows in on hover */}
-                    <span
-                      aria-hidden="true"
-                      className="absolute inset-x-0 top-0 h-1 origin-left scale-x-0 bg-gradient-to-r from-brand to-accent transition-transform duration-500 ease-base group-hover:scale-x-100"
-                    />
-                    <div className="flex items-center justify-between">
-                      <span className="grid size-12 place-items-center rounded-full bg-brand-soft text-brand-soft-ink transition duration-300 ease-base group-hover:bg-brand group-hover:text-on-brand">
-                        <Icon className="size-6" strokeWidth={1.75} aria-hidden="true" />
-                      </span>
-                      <Chip tone="honey">{h.chip}</Chip>
-                    </div>
-                    <h3 className="mt-5 text-h4 text-ink transition-colors duration-300 group-hover:text-brand-text">{h.title}</h3>
-                    <p className="mt-2 text-sm text-ink-muted">{h.text}</p>
-                    <CheckList items={[...h.points]} className="mt-4 border-t border-line pt-4" />
-                  </Card>
-                </li>
-              );
-            })}
-          </ul>
+          <GhHeader
+            overline="Why stay with us"
+            title="The small things, taken care of"
+            lead="No resort extras. Just a cool room, your own bathroom, a front desk that speaks your language and dinner in the same building."
+          />
+          <ol className="grid border-t border-line-strong/50 sm:grid-cols-2 lg:grid-cols-4">
+            {highlights.map((h, i) => (
+              <li
+                key={h.title}
+                className="border-b border-line py-8 sm:px-6 sm:odd:pl-0 sm:even:pr-0 lg:border-b-0 lg:border-l lg:px-6 lg:py-10 lg:odd:pl-6 lg:even:pr-6 lg:first:border-l-0 lg:first:pl-0 lg:last:pr-0"
+              >
+                <div className="flex items-baseline justify-between gap-4">
+                  <span className="font-accent text-5xl font-normal italic leading-none text-accent-text tabular-nums">
+                    {String(i + 1).padStart(2, "0")}
+                  </span>
+                  <span className="text-overline text-ink-subtle">{h.chip}</span>
+                </div>
+                <h3 className="mt-6 text-h4 text-ink">{h.title}</h3>
+                <p className="mt-2 text-sm text-ink-muted">{h.text}</p>
+                <ul className="mt-5 space-y-2 text-sm text-ink-muted">
+                  {h.points.map((pt) => (
+                    <li key={pt} className="flex gap-3">
+                      <span aria-hidden="true" className="mt-2.5 h-px w-3 shrink-0 bg-accent" />
+                      {pt}
+                    </li>
+                  ))}
+                </ul>
+              </li>
+            ))}
+          </ol>
         </GhSection>
 
         {/* Specialties parity → rooms */}
@@ -174,39 +166,68 @@ export function GuestHousePage() {
               </ButtonLink>
             }
           />
-          <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3 lg:gap-6">
+          <div className="grid gap-4 lg:gap-6">
             {rooms.map((r) => (
               <RoomCard key={r.id} room={r} />
             ))}
           </div>
         </GhSection>
 
-        {/* OccasionsSection parity → dining banner */}
+        {/* OccasionsSection parity → the restaurant on the 1st floor */}
         <GhSection id="dining" tone="surface">
-          <div className="relative grid overflow-hidden rounded-3xl bg-deep text-on-deep shadow-raised lg:grid-cols-12">
-            <StarField className="lg:right-1/2" count={25} seed={21} aspect={1.4} />
-            <div className="relative z-10 p-6 sm:p-10 lg:col-span-6">
-              <p className="text-overline text-on-deep/80">Stay and dine</p>
-              <h2 className="mt-3 text-h2">Dinner downstairs, bed upstairs</h2>
-              <p className="mt-4 text-lead text-on-deep/80">
-                Guests are a few steps from Floresta, our restaurant on the ground floor. Book a table for breakfast, a birthday or a
-                quiet dinner.
-              </p>
-              <div className="mt-8 flex flex-wrap gap-3">
-                <ButtonLink href={restaurantHref} variant="accent" size="lg" target="_blank" rel="noopener">
-                  <UtensilsCrossed aria-hidden="true" /> Visit Floresta Restaurant <ArrowRight aria-hidden="true" />
-                </ButtonLink>
+          <div className="relative overflow-hidden rounded-lg bg-deep text-on-deep shadow-raised">
+            <StarField className="lg:left-[45%]" count={22} seed={21} aspect={1.4} />
+            <div className="relative z-10 grid items-center gap-8 p-3 sm:p-4 lg:grid-cols-12 lg:gap-12">
+              <figure className="relative lg:col-span-5">
+                <div className="relative aspect-4/3 overflow-hidden rounded-md rounded-t-[7rem] lg:aspect-4/5 lg:rounded-t-[10rem]">
+                  <Image
+                    src="/images/dining/dining-canopy.webp"
+                    alt="Floresta restaurant tables under a canopy of leaves and lanterns"
+                    fill
+                    sizes="(min-width: 1024px) 40vw, 100vw"
+                    className="object-cover"
+                  />
+                </div>
+                <figcaption className="mt-3 flex items-center justify-between px-1 text-xs text-on-deep/70">
+                  <span>The dining room, 1st floor</span>
+                  <span className="tabular-nums">Floresta · Kolkata</span>
+                </figcaption>
+              </figure>
+
+              <div className="px-3 pb-8 sm:px-6 lg:col-span-7 lg:px-0 lg:py-10 lg:pr-12">
+                <p className="flex items-center gap-3 text-overline text-on-deep-accent">
+                  <span aria-hidden="true" className="h-px w-8 bg-current" />
+                  Stay and dine
+                </p>
+                <h2 className="mt-4 text-h1">
+                  Dinner on the 1st floor, <em className="font-normal italic text-on-deep-accent">bed a few stairs away.</em>
+                </h2>
+                <p className="mt-5 max-w-xl text-lead text-on-deep/80">
+                  Floresta, our restaurant, is on the 1st floor of the same building. Drop in for breakfast before you head
+                  out, book a table for a birthday, or have a quiet dinner and be back in your room in a minute.
+                </p>
+                <dl className="mt-8 grid max-w-xl grid-cols-3 border-y border-on-deep/15 text-sm">
+                  {[
+                    ["Where", "1st floor"],
+                    ["From your room", "Same building"],
+                    ["Drop in for", "Breakfast & dinner"],
+                  ].map(([k, v], i) => (
+                    <div key={k} className={i ? "border-l border-on-deep/15 py-4 pl-4" : "py-4 pr-4"}>
+                      <dt className="text-[0.6875rem] uppercase tracking-[0.16em] text-on-deep/60">{k}</dt>
+                      <dd className="mt-1 font-display text-lg text-on-deep">{v}</dd>
+                    </div>
+                  ))}
+                </dl>
+                <div className="mt-8 flex flex-wrap items-center gap-x-6 gap-y-3">
+                  <RestaurantLink size="lg" label="Visit Floresta Restaurant" />
+                  <a
+                    href="#gallery"
+                    className="inline-flex min-h-11 items-center text-sm font-medium text-on-deep/80 underline decoration-on-deep/30 underline-offset-4 hover:text-on-deep hover:decoration-on-deep"
+                  >
+                    See photos of the dining room
+                  </a>
+                </div>
               </div>
-            </div>
-            <div className="relative min-h-72 lg:col-span-6">
-              <Image
-                src="/images/dining/dining-canopy.webp"
-                alt="Floresta restaurant tables under a canopy of leaves and lanterns"
-                fill
-                sizes="(min-width: 1024px) 50vw, 100vw"
-                className="object-cover"
-              />
-              <div className="absolute inset-0 bg-gradient-to-r from-deep via-deep/30 to-transparent max-lg:bg-gradient-to-t" />
             </div>
           </div>
         </GhSection>
@@ -221,12 +242,8 @@ export function GuestHousePage() {
         <GhSection id="reviews" tone="canvas">
           <GhHeader overline="Reviews" title="What our guests say" />
           <Card className="mx-auto max-w-2xl p-6 text-center sm:p-10">
-            <div className="flex justify-center gap-1 text-star" aria-hidden="true">
-              {Array.from({ length: 5 }).map((_, i) => (
-                <Star key={i} className="size-6 fill-current" strokeWidth={1.75} />
-              ))}
-            </div>
-            <h3 className="mt-4 text-h3">Stayed with us? We&apos;d love to hear from you.</h3>
+            <p aria-hidden="true" className="font-display text-7xl leading-none text-accent-text">&ldquo;</p>
+            <h3 className="mt-2 text-h3">Stayed with us? We&apos;d love to hear from you.</h3>
             <p className="mt-3 text-ink-muted">Your review helps other travellers find a calm place to stay in Kolkata.</p>
             <div className="mt-6 flex justify-center">
               <ButtonLink href={contact.mapLink} target="_blank" rel="noopener" variant="secondary">
@@ -243,7 +260,7 @@ export function GuestHousePage() {
             <div className="grid gap-4 sm:grid-cols-2 lg:col-span-5">
               <Card className="p-5 sm:col-span-2">
                 <div className="flex gap-4">
-                  <span className="grid size-11 shrink-0 place-items-center rounded-full bg-brand-soft text-brand-soft-ink">
+                  <span className="grid size-11 shrink-0 place-items-center rounded-md bg-brand-soft text-brand-soft-ink">
                     <MapPin className="size-5" strokeWidth={1.75} aria-hidden="true" />
                   </span>
                   <div>
@@ -266,17 +283,24 @@ export function GuestHousePage() {
                 text="The quickest way to ask about rooms, rates or your booking. Our front desk replies on WhatsApp."
                 className="sm:col-span-2"
               />
-              <a href={contact.phoneHref} className="block sm:col-span-2">
-                <Card interactive className="flex min-h-11 items-center gap-4 p-5">
-                  <span className="grid size-11 shrink-0 place-items-center rounded-full bg-brand-soft text-brand-soft-ink">
-                    <Phone className="size-5" strokeWidth={1.75} aria-hidden="true" />
-                  </span>
-                  <div>
-                    <p className="text-h4">Call the front desk</p>
-                    <p className="mt-0.5 text-sm tabular-nums text-ink-muted">{contact.phoneDisplay}</p>
-                  </div>
-                </Card>
-              </a>
+              {frontDeskLines.map((line) => (
+                <a key={line.phoneHref} href={line.phoneHref} className="block" aria-label={`Call the front desk in ${line.language}, ${line.phoneDisplay}`}>
+                  <Card interactive className="flex h-full flex-col gap-4 p-5">
+                    <div className="flex items-center justify-between gap-3">
+                      <span className="grid size-11 shrink-0 place-items-center rounded-md bg-brand-soft text-brand-soft-ink">
+                        <Phone className="size-5" strokeWidth={1.75} aria-hidden="true" />
+                      </span>
+                      <span className="rounded-md border border-accent/40 bg-accent-soft px-2.5 py-1 text-xs font-semibold text-accent-soft-ink">
+                        {line.language}
+                      </span>
+                    </div>
+                    <div>
+                      <p className="text-h4">Call the front desk</p>
+                      <p className="mt-0.5 text-sm tabular-nums text-ink-muted">{line.phoneDisplay}</p>
+                    </div>
+                  </Card>
+                </a>
+              ))}
               <Card className="p-5 sm:col-span-2">
                 <div className="flex items-center gap-3">
                   <Clock className="size-5 text-brand-text" strokeWidth={1.75} aria-hidden="true" />
@@ -287,8 +311,6 @@ export function GuestHousePage() {
                   <dd className="font-semibold text-ink tabular-nums">from {hours.checkIn}</dd>
                   <dt className="text-ink-subtle">Check-out</dt>
                   <dd className="font-semibold text-ink tabular-nums">by {hours.checkOut}</dd>
-                  <dt className="text-ink-subtle">Front desk</dt>
-                  <dd className="font-semibold text-ink">{hours.frontDeskMeta}</dd>
                 </dl>
                 <p className="mt-4 text-xs text-ink-subtle">Please carry a valid government photo ID for every adult guest.</p>
               </Card>
@@ -300,44 +322,7 @@ export function GuestHousePage() {
         </GhSection>
       </main>
 
-      <Footer
-        brand={<Wordmark suffix="Guest House" onDeep icon={moon} />}
-        blurb="Calm rooms above Floresta restaurant in Kolkata. Sleep well, wake up to breakfast downstairs."
-        background={
-          <div aria-hidden="true" className="pointer-events-none absolute inset-0 overflow-hidden">
-            <StarField count={60} seed={11} aspect={3} />
-            <Crescent className="absolute right-6 top-8 size-12 text-on-deep-accent/70 sm:right-12" />
-          </div>
-        }
-        columns={[
-          {
-            title: "Guest house",
-            items: [
-              { label: "Rooms", href: "#rooms" },
-              { label: "Amenities", href: "#amenities" },
-              { label: "Gallery", href: "#gallery" },
-              { label: "Contact", href: "#location" },
-            ],
-          },
-          {
-            title: "Floresta",
-            items: [
-              ...(restaurantUrl ? [{ label: "Floresta Cafe", href: restaurantUrl, external: true }] : []),
-              { label: "Instagram", href: contact.instagram },
-              { label: "Facebook", href: contact.facebook },
-            ],
-          },
-          {
-            title: "Contact",
-            items: [
-              { label: contact.phoneDisplay, href: contact.phoneHref },
-              { label: "WhatsApp", href: waHello },
-              { label: `Check-in ${hours.checkIn}` },
-              { label: `Check-out ${hours.checkOut}` },
-            ],
-          },
-        ]}
-      />
+      <GuestHouseFooter whatsappHref={waHello} />
 
       <MobileActionBar>
         <MobileAction href={contact.phoneHref} icon={<Phone strokeWidth={1.75} aria-hidden="true" />} label="Call" />

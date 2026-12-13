@@ -4,7 +4,7 @@ import { cn } from "../cn";
 
 /** §9.4 Buttons. One component, variants only. */
 export const buttonVariants = cva(
-  "inline-flex items-center justify-center gap-2 rounded-xl font-semibold text-sm whitespace-nowrap transition duration-200 ease-base active:scale-[0.98] disabled:pointer-events-none disabled:opacity-50 [&_svg]:size-4 [&_svg]:shrink-0",
+  "inline-flex items-center justify-center gap-2 rounded-lg font-semibold text-sm whitespace-nowrap transition duration-200 ease-base active:scale-[0.98] disabled:pointer-events-none disabled:opacity-50 [&_svg]:size-4 [&_svg]:shrink-0",
   {
     variants: {
       variant: {

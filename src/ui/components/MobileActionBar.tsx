@@ -14,7 +14,7 @@ export function MobileActionBar({ children }: { children: ReactNode }) {
 
 export function MobileAction({ href, onClick, icon, label }: { href?: string; onClick?: () => void; icon: ReactNode; label: string }) {
   const cls =
-    "flex min-h-14 w-full flex-col items-center justify-center gap-1 rounded-xl text-xs font-semibold text-ink-muted hover:bg-surface-2 hover:text-ink [&_svg]:size-5";
+    "flex min-h-14 w-full flex-col items-center justify-center gap-1 rounded-lg text-xs font-semibold text-ink-muted hover:bg-surface-2 hover:text-ink [&_svg]:size-5";
   return (
     <li>
       {href ? (

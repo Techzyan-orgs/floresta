@@ -13,12 +13,15 @@ export function Footer({
   columns,
   bottom,
   background,
+  actions,
 }: {
   brand: ReactNode;
   blurb: ReactNode;
   columns: FooterColumn[];
   bottom?: ReactNode;
   background?: ReactNode;
+  /** Buttons under the blurb, e.g. call links. */
+  actions?: ReactNode;
 }) {
   return (
     <footer className="relative overflow-hidden bg-deep pb-36 pt-16 text-on-deep md:pt-20">
@@ -28,6 +31,7 @@ export function Footer({
           <div className="sm:col-span-2">
             {brand}
             <p className="mt-4 max-w-sm text-sm text-on-deep/80">{blurb}</p>
+            {actions ? <div className="mt-6 flex flex-wrap gap-3">{actions}</div> : null}
           </div>
           {columns.map((col) => (
             <div key={col.title}>
@@ -53,7 +57,7 @@ export function Footer({
         </div>
         <div className="mt-12 flex flex-col items-start justify-between gap-4 border-t border-on-deep/15 pt-6 text-xs text-on-deep/80 sm:flex-row sm:items-center">
           <p>© {new Date().getFullYear()} Floresta, Kolkata. {bottom}</p>
-          <a href="#top" className="inline-flex min-h-11 items-center gap-1.5 rounded-xl px-2 hover:text-on-deep">
+          <a href="#top" className="inline-flex min-h-11 items-center gap-1.5 rounded-lg px-2 hover:text-on-deep">
             Back to top <ArrowUp className="size-4" strokeWidth={1.75} aria-hidden="true" />
           </a>
         </div>

@@ -73,7 +73,7 @@ export function Card({ className, interactive, ...props }: HTMLAttributes<HTMLDi
   return (
     <div
       className={cn(
-        "rounded-2xl border border-line bg-surface shadow-card",
+        "rounded-lg border border-line bg-surface shadow-card",
         interactive && "transition duration-200 hover:-translate-y-0.5 hover:shadow-raised",
         className,
       )}

@@ -1,6 +1,6 @@
 /**
  * Guest house content. Photos are the owner's (Dec 2026 shoot).
- * Room names, sizes and rates are PLACEHOLDERS grouped from the photos: confirm with the owner.
+ * Two room types (owner, Dec 2026): Deluxe Double for 2 and Family Room for 3–4. Rates are still to be confirmed.
  */
 
 export type GalleryCategory = "Rooms" | "Bathrooms" | "Spaces" | "Dining";
@@ -11,8 +11,6 @@ const img = (name: string) => `/images/guest-house/${name}.webp`;
 const diningImg = (name: string) => `/images/dining/${name}.webp`;
 
 export const hours = {
-  frontDesk: "Front desk open", // TODO: confirm 24×7
-  frontDeskMeta: "24 hours",
   checkIn: "12:00 pm", // TODO: confirm
   checkOut: "11:00 am", // TODO: confirm
 };
@@ -20,8 +18,8 @@ export const hours = {
 export const hero = {
   image: img("room-art-suite"),
   imageAlt: "A Floresta guest room with a king bed, framed art and a sofa under soft cove lighting",
-  tag: "Guest favourite",
-  title: "Art Suite",
+  tag: "Family Room",
+  title: "Room for 3–4 guests",
   chipLabel: "Check-in",
   chipValue: hours.checkIn,
 };
@@ -34,6 +32,8 @@ export type Room = {
   summary: string;
   features: string[];
   sleeps: string;
+  /** Most guests the room takes; the booking form's guest list stops here. */
+  maxGuests: number;
   images: { src: string; alt: string }[];
   /** null = "Ask for today's rate" */
   priceFrom: number | null;
@@ -43,11 +43,12 @@ export const rooms: Room[] = [
   {
     id: "deluxe-double",
     name: "Deluxe Double",
-    badge: "Most booked",
+    badge: "For two",
     tone: "honey",
     summary: "Bright, compact double rooms with a queen bed, work desk and a private bathroom. Ideal for short city stays.",
     features: ["Air-conditioned", "Smart TV", "Attached bath with hot water", "Wardrobe and desk"],
     sleeps: "2 guests",
+    maxGuests: 2,
     images: [
       { src: img("room-sunlit-double"), alt: "Deluxe double room with a yellow-and-white bed runner and blue curtains" },
       { src: img("room-green-double"), alt: "Deluxe double room with green walls, AC and wardrobe" },
@@ -56,30 +57,18 @@ export const rooms: Room[] = [
     priceFrom: null,
   },
   {
-    id: "art-suite",
-    name: "Art Suite",
-    badge: "Most spacious",
-    tone: "accent",
-    summary: "Our largest rooms: feature walls, framed art, a lounge sofa and mood lighting for longer, slower stays.",
-    features: ["King bed", "Lounge seating", "Cove mood lighting", "Air-conditioned", "Attached bath"],
-    sleeps: "2–3 guests",
-    images: [
-      { src: img("room-art-suite"), alt: "Art suite with geometric feature wall, framed portraits and a sofa" },
-      { src: img("room-butterfly-wall"), alt: "Long suite with a butterfly mural and gallery wall" },
-      { src: img("room-art-suite-lounge"), alt: "Suite lounge corner with sofa, table and wardrobe" },
-    ],
-    priceFrom: null,
-  },
-  {
     id: "family-room",
     name: "Family Room",
-    summary: "Spacious rooms with a big bed, extra seating and room to unpack for families or friends travelling together.",
-    features: ["Large double bed", "Extra seating", "Smart TV", "Air-conditioned", "Attached bath"],
+    badge: "For 3–4",
+    tone: "accent",
+    summary: "Our larger rooms, with a big bed, a sofa and space to unpack, for families or friends travelling together.",
+    features: ["Large double bed", "Sofa and extra seating", "Smart TV", "Air-conditioned", "Attached bath"],
     sleeps: "3–4 guests",
+    maxGuests: 4,
     images: [
+      { src: img("room-art-suite"), alt: "Large room with a geometric feature wall, framed portraits and a sofa" },
       { src: img("room-lavender-suite"), alt: "Large room with a sofa, TV unit and a tree mural" },
       { src: img("room-teal-double"), alt: "Room with a teal feature wall, double bed and sofa" },
-      { src: img("room-family-double"), alt: "Double room with lime wall and patterned curtains" },
     ],
     priceFrom: null,
   },
@@ -87,32 +76,28 @@ export const rooms: Room[] = [
 
 export const highlights = [
   {
-    icon: "BedDouble",
     chip: "Every room",
     title: "Air-conditioned rooms",
     text: "Quiet, clean rooms that stay cool through a Kolkata summer.",
     points: ["Split AC in every room", "Fresh linen and towels", "Smart TV and Wi-Fi", "Housekeeping every day"], // TODO: confirm Wi-Fi
   },
   {
-    icon: "ShowerHead",
     chip: "Private",
     title: "Attached bathrooms",
     text: "Your own tiled bathroom, never shared with other guests.",
     points: ["Geyser for hot water", "Shower and wash basin", "Toiletries on request", "Cleaned before every stay"], // TODO: confirm toiletries
   },
   {
-    icon: "ShieldCheck",
     chip: "Front desk",
     title: "Staffed reception",
-    text: "Someone is always downstairs to help, day or night.",
-    points: ["Front desk open 24 hours", "CCTV-monitored corridors", "Help with cabs and directions", "Simple ID check at check-in"],
+    text: "Our front desk team checks you in and helps with anything you need.",
+    points: ["Help in Bangla, Hindi or English", "CCTV-monitored corridors", "Help with cabs and directions", "Simple ID check at check-in"],
   },
   {
-    icon: "UtensilsCrossed",
     chip: "Same building",
     title: "Floresta restaurant",
-    text: "Our restaurant is just downstairs, no travel needed.",
-    points: ["Breakfast before you head out", "Dinner downstairs", "Birthdays and celebrations", "Takeaway and room orders"], // TODO: confirm room orders
+    text: "Our restaurant is on the 1st floor of the same building.",
+    points: ["Breakfast before you head out", "Dinner without going out", "Birthdays and celebrations", "Takeaway and room orders"], // TODO: confirm room orders
   },
 ] as const;
 

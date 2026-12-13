@@ -51,29 +51,35 @@ export function Navbar({
         scrolled || open ? "border-line bg-canvas/85 backdrop-blur-md" : "border-transparent bg-canvas/40 backdrop-blur-sm",
       )}
     >
-      <Container className="flex h-18 items-center gap-4">
+      <Container className="flex h-18 items-center gap-6">
         <div className="shrink-0">{brand}</div>
         {status ? <div className="hidden xl:block">{status}</div> : null}
 
+        {/* One rhythm across the bar: links sit 1.5rem apart, a hairline splits links from actions,
+            and every action (buttons and the theme toggle) sits 0.75rem from the next. */}
         <nav aria-label="Main" className="ml-auto hidden lg:block">
-          <ul className="flex items-center gap-1">
+          <ul className="flex items-center gap-6">
             {links.map((l) => (
               <li key={l.href}>
-                <a href={l.href} className="rounded-xl px-3 py-2.5 text-sm font-medium text-ink-muted transition hover:bg-surface-2 hover:text-ink">
+                <a
+                  href={l.href}
+                  className="relative inline-flex h-11 items-center text-sm font-medium text-ink-muted transition-colors hover:text-ink after:absolute after:inset-x-0 after:bottom-2.5 after:h-px after:origin-left after:scale-x-0 after:bg-current after:transition-transform after:duration-300 after:ease-base hover:after:scale-x-100"
+                >
                   {l.label}
                 </a>
               </li>
             ))}
           </ul>
         </nav>
+        <span aria-hidden="true" className="hidden h-6 w-px bg-line-strong/40 lg:block" />
 
-        <div className="ml-auto flex items-center gap-1 lg:ml-4">
+        <div className="ml-auto flex items-center gap-3 lg:ml-0">
           {actions}
           {cta ? <div className="hidden sm:block">{cta}</div> : null}
           <ThemeToggle />
           <button
             type="button"
-            className="grid size-11 place-items-center rounded-xl text-ink-muted hover:bg-surface-2 hover:text-ink lg:hidden"
+            className="grid size-11 place-items-center rounded-md border border-line text-ink-muted transition hover:border-line-strong hover:text-ink lg:hidden"
             aria-expanded={open}
             aria-controls="mobile-menu"
             aria-label={open ? "Close menu" : "Open menu"}
@@ -93,14 +99,14 @@ export function Navbar({
                 <a
                   href={l.href}
                   onClick={() => setOpen(false)}
-                  className="block rounded-xl px-3 py-3 text-base font-medium text-ink hover:bg-surface-2"
+                  className="block border-b border-line px-1 py-3.5 font-display text-xl text-ink hover:text-brand-text"
                 >
                   {l.label}
                 </a>
               </li>
             ))}
           </ul>
-          {mobileCta ? <div className="mt-3 pb-2" onClick={() => setOpen(false)}>{mobileCta}</div> : null}
+          {mobileCta ? <div className="mt-4 pb-2" onClick={() => setOpen(false)}>{mobileCta}</div> : null}
         </Container>
       </div>
     </header>
