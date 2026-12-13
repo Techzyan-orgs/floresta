@@ -12,7 +12,7 @@ import { BookButton } from "./Booking";
 export function RoomCard({ room }: { room: Room }) {
   const [main, ...thumbs] = room.images;
   return (
-    <Card className="group grid overflow-hidden lg:h-80 lg:grid-cols-12">
+    <Card className="group grid overflow-hidden lg:min-h-80 lg:grid-cols-12">
       <div className="grid gap-2 p-2 lg:col-span-7 lg:grid-cols-3 lg:grid-rows-2">
         <div className="relative aspect-16/9 overflow-hidden rounded-md bg-surface-2 lg:col-span-2 lg:row-span-2 lg:aspect-auto">
           <Image
@@ -50,6 +50,18 @@ export function RoomCard({ room }: { room: Room }) {
             </li>
           ))}
         </ul>
+        {room.extras?.length ? (
+          <div className="mt-3 rounded-md border border-accent/40 bg-accent-soft px-3 py-2.5">
+            <p className="text-overline text-accent-soft-ink">Extra in the {room.name}</p>
+            <ul className="mt-1.5 flex flex-wrap gap-x-6 gap-y-1 text-sm font-semibold text-accent-soft-ink">
+              {room.extras.map((e) => (
+                <li key={e} className="flex items-center gap-2">
+                  <Check className="size-4 shrink-0 text-accent-text" strokeWidth={2.25} aria-hidden="true" /> {e}
+                </li>
+              ))}
+            </ul>
+          </div>
+        ) : null}
         <div className="flex-1" />
         <div className="mt-5 flex items-center justify-between gap-3 border-t border-line pt-4">
           <div>

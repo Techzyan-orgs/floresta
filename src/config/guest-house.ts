@@ -1,6 +1,7 @@
 /**
  * Guest house content. Photos are the owner's (Dec 2026 shoot).
- * Two room types (owner, Dec 2026): Deluxe Double for 2 and Family Room for 3–4. Rates are still to be confirmed.
+ * Two room types (owner, Dec 2026): Deluxe Double for 2 and Family Room for up to 3 (same
+ * features; the Family Room only adds a bigger bed and a bigger room). Rates are still to be confirmed.
  */
 
 export type GalleryCategory = "Rooms" | "Bathrooms" | "Spaces" | "Dining";
@@ -19,7 +20,7 @@ export const hero = {
   image: img("room-art-suite"),
   imageAlt: "A Floresta guest room with a king bed, framed art and a sofa under soft cove lighting",
   tag: "Family Room",
-  title: "Room for 3–4 guests",
+  title: "Room for up to 3 guests",
   chipLabel: "Check-in",
   chipValue: hours.checkIn,
 };
@@ -35,9 +36,14 @@ export type Room = {
   /** Most guests the room takes; the booking form's guest list stops here. */
   maxGuests: number;
   images: { src: string; alt: string }[];
+  /** What this room adds over the others, shown as a highlighted checklist. */
+  extras?: string[];
   /** null = "Ask for today's rate" */
   priceFrom: number | null;
 };
+
+/** Every room has these (owner, Dec 2026). The rooms differ only in `extras`. */
+const roomFeatures = ["Air-conditioned", "Smart TV", "Wi-Fi", "Attached bath with geyser", "Wardrobe and desk", "Daily housekeeping"];
 
 export const rooms: Room[] = [
   {
@@ -45,8 +51,8 @@ export const rooms: Room[] = [
     name: "Deluxe Double",
     badge: "For two",
     tone: "honey",
-    summary: "Bright, compact double rooms with a queen bed, work desk and a private bathroom. Ideal for short city stays.",
-    features: ["Air-conditioned", "Smart TV", "Attached bath with hot water", "Wardrobe and desk"],
+    summary: "Bright, air-conditioned double rooms with a comfortable double bed and a private bathroom. Ideal for couples, business trips and short city stays.",
+    features: roomFeatures,
     sleeps: "2 guests",
     maxGuests: 2,
     images: [
@@ -59,12 +65,13 @@ export const rooms: Room[] = [
   {
     id: "family-room",
     name: "Family Room",
-    badge: "For 3–4",
+    badge: "Up to 3",
     tone: "accent",
-    summary: "Our larger rooms, with a big bed, a sofa and space to unpack, for families or friends travelling together.",
-    features: ["Large double bed", "Sofa and extra seating", "Smart TV", "Air-conditioned", "Attached bath"],
-    sleeps: "3–4 guests",
-    maxGuests: 4,
+    summary: "Everything in the Deluxe Double, with a bigger bed and more space. Made for families or three friends travelling together.",
+    features: roomFeatures,
+    extras: ["Bigger bed", "Bigger room"],
+    sleeps: "Up to 3 guests",
+    maxGuests: 3,
     images: [
       { src: img("room-art-suite"), alt: "Large room with a geometric feature wall, framed portraits and a sofa" },
       { src: img("room-lavender-suite"), alt: "Large room with a sofa, TV unit and a tree mural" },
@@ -74,32 +81,37 @@ export const rooms: Room[] = [
   },
 ];
 
-export const highlights = [
-  {
-    chip: "Every room",
-    title: "Air-conditioned rooms",
-    text: "Quiet, clean rooms that stay cool through a Kolkata summer.",
-    points: ["Split AC in every room", "Fresh linen and towels", "Smart TV and Wi-Fi", "Housekeeping every day"], // TODO: confirm Wi-Fi
-  },
-  {
-    chip: "Private",
-    title: "Attached bathrooms",
-    text: "Your own tiled bathroom, never shared with other guests.",
-    points: ["Geyser for hot water", "Shower and wash basin", "Toiletries on request", "Cleaned before every stay"], // TODO: confirm toiletries
-  },
-  {
-    chip: "Front desk",
-    title: "Staffed reception",
-    text: "Our front desk team checks you in and helps with anything you need.",
-    points: ["Help in Bangla, Hindi or English", "CCTV-monitored corridors", "Help with cabs and directions", "Simple ID check at check-in"],
-  },
-  {
-    chip: "Same building",
-    title: "Floresta restaurant",
-    text: "Our restaurant is on the 1st floor of the same building.",
-    points: ["Breakfast before you head out", "Dinner without going out", "Birthdays and celebrations", "Takeaway and room orders"], // TODO: confirm room orders
-  },
+/**
+ * Amenities (GuestHousePage "Why stay with us"): one tile each, plus laundry in its own highlighted card.
+ * `icon` names a lucide icon mapped in the page. Also feeds amenityFeature in the structured data.
+ */
+export const amenities = [
+  { icon: "ac", title: "Air-conditioned rooms", text: "Split AC in every room." },
+  { icon: "bath", title: "Attached bathrooms", text: "Your own, never shared." },
+  { icon: "geyser", title: "Geyser hot water", text: "Hot water in every bathroom." },
+  { icon: "tv", title: "Smart TV", text: "A smart TV in every room." },
+  { icon: "wifi", title: "Wi-Fi", text: "For work, calls and streaming." }, // TODO: confirm free / speed
+  { icon: "housekeeping", title: "Daily housekeeping", text: "Fresh linen and a tidy room." },
+  { icon: "cctv", title: "CCTV security", text: "Monitored entrance and corridors." },
+  { icon: "desk", title: "Staffed front desk", text: "Help in Bangla, Hindi or English." },
+  { icon: "restaurant", title: "Restaurant downstairs", text: "Floresta restaurant on the 1st floor." },
 ] as const;
+
+export type AmenityIcon = (typeof amenities)[number]["icon"];
+
+// TODO: confirm turnaround and charges with the owner.
+export const laundry = {
+  title: "Laundry service",
+  text: "Hand your clothes in at the front desk and we'll arrange the wash for you, so you can travel light, even on a long stay.",
+  points: ["Ask at the front desk", "Handy for longer stays", "No hunting for a laundromat"],
+};
+
+/** Getting here: shown in the hero and the FAQ, and used in the page description. */
+export const nearby = {
+  airport: "Dum Dum Airport",
+  airportFull: "Netaji Subhas Chandra Bose International Airport (Dum Dum Airport)",
+  station: "Bidhannagar Railway Station",
+};
 
 export const gallery: Photo[] = [
   { src: img("room-art-suite"), alt: "Art suite with geometric feature wall", category: "Rooms" },
@@ -139,25 +151,20 @@ export type Faq = { q: string; a: string };
 
 export const faqs: Faq[] = [
   {
-    q: "I'm from Bangladesh and have come to Kolkata for medical treatment. Can I stay here?",
-    a: "Yes, you're very welcome. We host guests from Bangladesh, including patients and the family members travelling with them. Please carry your passport and a valid Indian visa for every guest; we register foreign guests at check-in as Indian law requires. Our front desk speaks Bangla, so just WhatsApp us your dates and we'll help you plan your stay.",
-  },
-  {
-    // TODO: confirm with the owner whether long stays get a special rate.
-    q: "Can I stay for a few weeks while treatment continues?",
-    a: "Yes. Longer stays are welcome. Send us your dates on WhatsApp and we'll tell you which rooms are free and share the rate for your stay.",
-  },
-  {
-    q: "What documents do I need at check-in?",
-    a: "Every adult guest needs a valid government photo ID. Indian guests can bring an Aadhaar card, passport, voter ID or driving licence. Guests from other countries, including Bangladesh, need a passport and a valid Indian visa.",
-  },
-  {
     q: "What are the check-in and check-out times?",
     a: `Check-in is from ${hours.checkIn} and check-out is by ${hours.checkOut}. If you arrive early or leave late, message us and we'll do our best to help.`,
   },
   {
-    q: "How many guests can stay in one room?",
-    a: "Our Deluxe Double rooms are for 2 guests. Our Family Rooms take 3 to 4 guests, which suits families or a patient travelling with relatives.",
+    q: "Where is Floresta Guest House, and is it near the airport?",
+    a: `We're at EB-6, Deshbandhu Nagar, Baguiati, Kolkata 700059, close to ${nearby.airportFull} and ${nearby.station}. That makes us an easy base for early flights, late arrivals and train journeys.`,
+  },
+  {
+    q: "What kind of rooms do you have, and how many guests can stay?",
+    a: "We have two room types with the same facilities: air-conditioning, a smart TV, Wi-Fi and an attached bathroom with a geyser. The Deluxe Double is for 2 guests. The Family Room has a bigger bed and more space, and takes up to 3 guests.",
+  },
+  {
+    q: "Is there Wi-Fi, housekeeping and laundry?",
+    a: "Yes. Every room has Wi-Fi and a smart TV, rooms are cleaned daily, and our front desk can arrange laundry for you.",
   },
   {
     q: "Is food available?",
@@ -166,5 +173,18 @@ export const faqs: Faq[] = [
   {
     q: "How do I book a room?",
     a: "Tap Book a room on this page, message us on WhatsApp or call the front desk. We speak Bangla, Hindi and English.",
+  },
+  {
+    q: "What documents do I need at check-in?",
+    a: "Every adult guest needs a valid government photo ID. Indian guests can bring an Aadhaar card, passport, voter ID or driving licence. Guests from other countries, including Bangladesh, need a passport and a valid Indian visa.",
+  },
+  {
+    q: "I'm from Bangladesh and have come to Kolkata for medical treatment. Can I stay here?",
+    a: "Yes, you're very welcome. Please carry your passport and a valid Indian visa for every guest; we register foreign guests at check-in as Indian law requires. Our front desk speaks Bangla, so just message us your dates and we'll help you plan your stay.",
+  },
+  {
+    // TODO: confirm with the owner whether long stays get a special rate.
+    q: "Can I stay for a few weeks?",
+    a: "Yes. Longer stays are welcome, whether for work, family visits or treatment in the city. Send us your dates and we'll tell you which rooms are free and share the rate for your stay.",
   },
 ];

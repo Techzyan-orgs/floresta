@@ -27,7 +27,7 @@ export function GuestHouseFooter({ whatsappHref }: { whatsappHref: string }) {
             <LogoLockup className="w-52 sm:w-60" />
           </ScrollTopLink>
           <p className="mt-6 max-w-md text-sm text-on-deep/75">
-            Calm rooms in Baguiati, Kolkata, in the same building as Floresta restaurant.
+            Calm AC rooms in Baguiati, Kolkata, near Dum Dum Airport, in the same building as Floresta restaurant.
           </p>
         </div>
 

@@ -18,7 +18,9 @@ import {
   LogOut,
   MapPin,
   Phone,
+  Plane,
   Star,
+  TrainFront,
   UtensilsCrossed,
 } from "lucide-react";
 import Image from "next/image";
@@ -27,9 +29,10 @@ import { Hero } from "@/components/Hero";
 import { MapCard } from "@/components/MapCard";
 import { WhatsAppCard } from "@/components/WhatsAppCard";
 import { Star4, StarField } from "@/components/ornaments/Ornaments";
-import { hero, highlights, hours, rooms } from "@/config/guest-house";
+import { hero, hours, nearby, rooms } from "@/config/guest-house";
 import { contact, frontDeskLines, whatsappLink } from "@/config/site";
 import { BookButton, BookingProvider } from "./Booking";
+import { Amenities } from "./Amenities";
 import { Faq } from "./Faq";
 import { Gallery } from "./Gallery";
 import { BrandMark } from "./BrandMark";
@@ -116,43 +119,27 @@ export function GuestHousePage() {
               <span className="inline-flex items-center gap-2">
                 <UtensilsCrossed aria-hidden="true" /> Restaurant on the 1st floor
               </span>
+              {/* Getting here on its own line */}
+              <span aria-hidden="true" className="hidden h-0 basis-full sm:block" />
+              <span className="inline-flex items-center gap-2">
+                <Plane aria-hidden="true" /> Near {nearby.airport}
+              </span>
+              <span className="inline-flex items-center gap-2">
+                <TrainFront aria-hidden="true" /> Near {nearby.station}
+              </span>
             </>
           }
           image={{ src: hero.image, alt: hero.imageAlt, tag: hero.tag, title: hero.title, chipLabel: hero.chipLabel, chipValue: hero.chipValue }}
         />
 
-        {/* QuickHighlights parity: numbered columns split by hairlines instead of four identical cards */}
+        {/* Amenities: one tile per amenity, with laundry highlighted beside them */}
         <GhSection id="amenities" tone="surface-2">
           <GhHeader
-            overline="Why stay with us"
-            title="The small things, taken care of"
-            lead="No resort extras. Just a cool room, your own bathroom, a front desk that speaks your language and dinner in the same building."
+            overline="Amenities"
+            title="Everything for a comfortable stay"
+            lead="AC rooms with attached bathrooms, smart TV, Wi-Fi and daily housekeeping in Baguiati, near Dum Dum Airport."
           />
-          <ol className="grid border-t border-line-strong/50 sm:grid-cols-2 lg:grid-cols-4">
-            {highlights.map((h, i) => (
-              <li
-                key={h.title}
-                className="border-b border-line py-8 sm:px-6 sm:odd:pl-0 sm:even:pr-0 lg:border-b-0 lg:border-l lg:px-6 lg:py-10 lg:odd:pl-6 lg:even:pr-6 lg:first:border-l-0 lg:first:pl-0 lg:last:pr-0"
-              >
-                <div className="flex items-baseline justify-between gap-4">
-                  <span className="font-accent text-5xl font-normal italic leading-none text-accent-text tabular-nums">
-                    {String(i + 1).padStart(2, "0")}
-                  </span>
-                  <span className="text-overline text-ink-subtle">{h.chip}</span>
-                </div>
-                <h3 className="mt-6 text-h4 text-ink">{h.title}</h3>
-                <p className="mt-2 text-sm text-ink-muted">{h.text}</p>
-                <ul className="mt-5 space-y-2 text-sm text-ink-muted">
-                  {h.points.map((pt) => (
-                    <li key={pt} className="flex gap-3">
-                      <span aria-hidden="true" className="mt-2.5 h-px w-3 shrink-0 bg-accent" />
-                      {pt}
-                    </li>
-                  ))}
-                </ul>
-              </li>
-            ))}
-          </ol>
+          <Amenities />
         </GhSection>
 
         {/* Specialties parity → rooms */}
@@ -160,7 +147,7 @@ export function GuestHousePage() {
           <GhHeader
             overline="Rooms"
             title="Pick your room"
-            lead="Every room is air-conditioned, with its own bathroom, fresh linen and a TV. Send us your dates and we'll confirm the rate."
+            lead="Two AC room types with the same facilities. The Family Room adds a bigger bed and more space. Send us your dates and we'll confirm the rate."
             action={
               <ButtonLink href="#gallery" variant="ghost">
                 <Images aria-hidden="true" /> See all photos
@@ -254,29 +241,19 @@ export function GuestHousePage() {
           </Card>
         </GhSection>
 
-        {/* FAQ: answers for first-time and overseas guests, then a nudge to ask on WhatsApp */}
+        {/* FAQ: common questions first; overseas and long-stay questions last */}
         <GhSection id="faq" tone="surface-2">
           <div className="grid gap-10 lg:grid-cols-12 lg:gap-12">
             <div className="lg:col-span-4">
               <GhHeader
+                className="mb-0 md:mb-0 lg:sticky lg:top-28"
                 overline="FAQ"
                 title="Questions before you come"
-                lead="For first visits, family trips and guests coming to Kolkata for treatment."
-                className="mb-6 md:mb-6"
-              />
-              <WhatsAppCard
-                href={whatsappLink("Hi Floresta Guest House! I have a question about staying with you.")}
-                text="Didn't find your answer? Ask us on WhatsApp in Bangla, Hindi or English."
-                className="hidden lg:block"
+                lead="Check-in times, rooms, getting here from the airport, and what to bring."
               />
             </div>
             <div className="lg:col-span-8">
               <Faq />
-              <WhatsAppCard
-                href={whatsappLink("Hi Floresta Guest House! I have a question about staying with you.")}
-                text="Didn't find your answer? Ask us on WhatsApp in Bangla, Hindi or English."
-                className="mt-8 lg:hidden"
-              />
             </div>
           </div>
         </GhSection>
