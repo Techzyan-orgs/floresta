@@ -73,7 +73,20 @@ function makeSky(count: number, seed: number, aspect: number): Star[] {
  * opacity and scale only; bright stars' glow swells a little more). With reduced motion they stay still.
  * Only for dark surfaces.
  */
-export function StarField({ className, count = 40, seed = 3, aspect = 1.6 }: { className?: string; count?: number; seed?: number; aspect?: number }) {
+export function StarField({
+  className,
+  count = 40,
+  seed = 3,
+  aspect = 1.6,
+  tempo = 1,
+}: {
+  className?: string;
+  count?: number;
+  seed?: number;
+  aspect?: number;
+  /** Stretches every star's twinkle (2 = half as fast). The hero uses a slower, calmer sky. */
+  tempo?: number;
+}) {
   const stars = makeSky(count, seed, aspect);
   return (
     <div aria-hidden="true" className={cn("pointer-events-none absolute inset-0 overflow-hidden", className)}>
@@ -96,8 +109,8 @@ export function StarField({ className, count = 40, seed = 3, aspect = 1.6 }: { c
               opacity: ((st.lo + st.hi) / 2).toFixed(2),
               "--tw-lo": st.lo.toFixed(2),
               "--tw-hi": st.hi.toFixed(2),
-              animationDuration: `${st.dur.toFixed(2)}s`,
-              animationDelay: `${st.delay.toFixed(2)}s`,
+              animationDuration: `${(st.dur * tempo).toFixed(2)}s`,
+              animationDelay: `${(st.delay * tempo).toFixed(2)}s`,
             } as CSSProperties
           }
         >

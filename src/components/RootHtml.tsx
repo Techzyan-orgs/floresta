@@ -29,6 +29,12 @@ export function RootHtml({ children }: { children: ReactNode }) {
     >
       <head>
         <ThemeScript />
+        {/* Hero entrance plays once per visit: later page views in the same tab session skip it (styles/guest-house.css). */}
+        <script
+          dangerouslySetInnerHTML={{
+            __html: `try{if(sessionStorage.getItem("gh-hero"))document.documentElement.setAttribute("data-hero-seen","");else sessionStorage.setItem("gh-hero","1")}catch(e){}`,
+          }}
+        />
       </head>
       <body id="top" className="min-h-dvh bg-canvas font-sans text-ink antialiased selection:bg-brand selection:text-on-brand">
         <a

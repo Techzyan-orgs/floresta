@@ -122,3 +122,56 @@
   0% { transform: skewX(-20deg) translateX(-150%); }
   35%, 100% { transform: skewX(-20deg) translateX(520%); }
 }
+
+/*
+ * Hero entrance (components/Hero.tsx). About 1.4s in all, compositor-friendly properties only
+ * (opacity, transform, clip-path, stroke-dashoffset). It plays once per visit: RootHtml sets
+ * `data-hero-seen` on <html> before first paint after the first view in a tab session.
+ * Everything sits inside `no-preference`, so with reduced motion the hero is simply shown, fully drawn.
+ * The photo never starts at opacity 0 (it is the page's LCP image); the arch starts most of the way open.
+ */
+.gh-crescent { filter: drop-shadow(0 0 4px color-mix(in srgb, var(--accent) 35%, transparent)); }
+.gh-flourish path { stroke-dasharray: 320; stroke-dashoffset: 0; }
+
+@media (prefers-reduced-motion: no-preference) {
+  :root:not([data-hero-seen]) .gh-hero .gh-rise {
+    animation: gh-rise 700ms cubic-bezier(0.2, 0.7, 0.2, 1) var(--gh-d, 0ms) both;
+  }
+  :root:not([data-hero-seen]) .gh-hero .gh-rise-move {
+    animation: gh-rise-move 700ms cubic-bezier(0.2, 0.7, 0.2, 1) var(--gh-d, 0ms) both;
+  }
+  :root:not([data-hero-seen]) .gh-hero .gh-arch {
+    animation: gh-arch 1100ms cubic-bezier(0.65, 0, 0.25, 1) 100ms both;
+  }
+  :root:not([data-hero-seen]) .gh-hero .gh-settle {
+    animation: gh-settle 1600ms cubic-bezier(0.2, 0.7, 0.2, 1) both;
+  }
+  :root:not([data-hero-seen]) .gh-hero .gh-flourish path {
+    animation: gh-draw 900ms cubic-bezier(0.6, 0, 0.3, 1) 750ms both;
+  }
+  :root:not([data-hero-seen]) .gh-hero .gh-crescent {
+    animation: gh-crescent 1400ms cubic-bezier(0.2, 0.7, 0.2, 1) 600ms both;
+  }
+
+  /* Scroll depth: the photo drifts down inside its arch over the first screen of scrolling. No JS; browsers
+     without scroll-driven animations keep a still photo. */
+  @supports (animation-timeline: scroll()) {
+    .gh-hero .gh-depth {
+      animation: gh-depth linear both;
+      animation-timeline: scroll(root);
+      animation-range: 0 100vh;
+    }
+  }
+}
+
+@keyframes gh-rise { from { opacity: 0; transform: translateY(12px); } }
+@keyframes gh-rise-move { from { transform: translateY(14px); } }
+@keyframes gh-arch { from { clip-path: inset(18% 0 0 0); } to { clip-path: inset(0); } }
+@keyframes gh-settle { from { transform: scale(1.06); } }
+@keyframes gh-draw { from { stroke-dashoffset: 320; } to { stroke-dashoffset: 0; } }
+@keyframes gh-crescent {
+  from { transform: translateY(8px) rotate(-8deg); filter: drop-shadow(0 0 0 transparent); }
+  55% { filter: drop-shadow(0 0 12px color-mix(in srgb, var(--accent) 65%, transparent)); }
+  to { transform: none; filter: drop-shadow(0 0 4px color-mix(in srgb, var(--accent) 35%, transparent)); }
+}
+@keyframes gh-depth { from { transform: translateY(0); } to { transform: translateY(9%); } }
