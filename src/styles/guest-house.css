@@ -320,3 +320,29 @@
   .gh-tile:hover { background-color: color-mix(in srgb, var(--accent-soft) 45%, var(--surface)); }
   .gh-tile:hover .gh-tile-icon { background-color: var(--accent-soft); color: var(--accent-soft-ink); transform: translateY(-2px) rotate(-4deg); }
 }
+
+/*
+ * Shooting star (components/ornaments/ShootingStars.tsx): a thin tapering streak whose bright head is the right end.
+ * Placed, rotated and moved from script; transform-origin sits at the head so the tail grows and shrinks behind it.
+ */
+.gh-meteor {
+  position: absolute;
+  height: 1.5px;
+  border-radius: 999px;
+  transform-origin: 100% 50%;
+  opacity: 0;
+  background: linear-gradient(90deg, rgb(255 244 224 / 0) 0%, rgb(255 244 224 / 0.25) 55%, rgb(255 250 240 / calc(0.95 * var(--meteor-o, 1))) 100%);
+  will-change: transform, opacity;
+}
+.gh-meteor::after {
+  content: "";
+  position: absolute;
+  right: -1.5px;
+  top: 50%;
+  width: 3px;
+  height: 3px;
+  border-radius: 999px;
+  transform: translateY(-50%);
+  background: rgb(255 255 255 / var(--meteor-o, 1));
+  box-shadow: 0 0 6px 2px rgb(255 240 210 / calc(0.6 * var(--meteor-o, 1))), 0 0 14px 4px rgb(226 189 120 / calc(0.25 * var(--meteor-o, 1)));
+}

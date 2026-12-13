@@ -2,6 +2,7 @@ import { Chip } from "@/ui";
 import Image from "next/image";
 import type { CSSProperties, ReactNode } from "react";
 import { Crescent, Star4, StarField } from "./ornaments/Ornaments";
+import { ShootingStars } from "./ornaments/ShootingStars";
 
 /** Entrance delay for one hero line (read by `.gh-rise` in styles/guest-house.css). */
 const delay = (ms: number) => ({ "--gh-d": `${ms}ms` }) as CSSProperties;
@@ -87,6 +88,8 @@ export function Hero({
   return (
     <section id="hero" className="gh-hero relative overflow-hidden pb-20 pt-28 md:pb-28 md:pt-36">
       <StarField className="hidden dark:block" count={50} seed={5} aspect={1.6} tempo={1.7} />
+      {/* Night sky only, so shooting stars show in dark mode. */}
+      <ShootingStars className="hidden dark:block" />
 
       <div className="relative z-10 mx-auto grid w-full max-w-7xl items-center gap-12 px-4 sm:px-6 lg:grid-cols-12 lg:px-8">
         <div className="lg:col-span-7">
