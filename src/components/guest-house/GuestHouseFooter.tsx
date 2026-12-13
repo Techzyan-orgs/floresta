@@ -20,7 +20,7 @@ export function GuestHouseFooter({ whatsappHref }: { whatsappHref: string }) {
     <footer className="relative overflow-hidden bg-deep pt-16 text-on-deep md:pt-20">
       <div aria-hidden="true" className="pointer-events-none absolute inset-0 overflow-hidden">
         <StarField count={50} seed={11} aspect={3} />
-        <ShootingStars firstMin={2} firstMax={7} />
+        <ShootingStars />
       </div>
 
       <Container className="relative">
