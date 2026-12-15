@@ -11,7 +11,7 @@ export const restaurantUrl = process.env.NEXT_PUBLIC_RESTAURANT_URL?.trim().repl
 
 /** Front desk lines, each with the language spoken on it. */
 export const frontDeskLines = [
-  // From the shop sign and public listings. TODO: confirm this number takes WhatsApp.
+  // From the shop sign and public listings. Also the WhatsApp line (confirmed by the owner, Dec 2026).
   { phoneDisplay: "+91 96744 68392", phoneHref: "tel:+919674468392", language: "Bangla / Hindi" },
   { phoneDisplay: "+91 74398 58268", phoneHref: "tel:+917439858268", language: "English" },
 ] as const;

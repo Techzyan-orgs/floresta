@@ -67,7 +67,7 @@ export function RoomCard({ room }: { room: Room }) {
           <div>
             {room.priceFrom ? (
               <>
-                <p className="text-xs text-ink-subtle">From, per night</p>
+                <p className="text-xs text-ink-subtle">Per night</p>
                 <p className="text-price text-ink">₹{room.priceFrom.toLocaleString("en-IN")}</p>
               </>
             ) : (

@@ -61,7 +61,7 @@ export function BookingProvider({ children }: { children: ReactNode }) {
         open={open}
         onClose={() => setOpen(false)}
         title="Book a room"
-        description="Send your dates to our front desk on WhatsApp. We'll confirm availability and the rate."
+        description="Send your dates to our front desk on WhatsApp. We'll confirm availability and your booking."
       >
         <form onSubmit={submit} className="space-y-4">
           <div className="grid gap-4 sm:grid-cols-2">

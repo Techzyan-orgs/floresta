@@ -147,7 +147,7 @@ export function GuestHousePage() {
           <GhHeader
             overline="Rooms"
             title="Pick your room"
-            lead="Two AC room types with the same facilities. The Family Room adds a bigger bed and more space. Send us your dates and we'll confirm the rate."
+            lead="Two AC room types with the same facilities. The Family Room adds a bigger bed and more space. Deluxe ₹1,500 and Family ₹1,800 a night."
             action={
               <ButtonLink href="#gallery" variant="ghost">
                 <Images aria-hidden="true" /> See all photos

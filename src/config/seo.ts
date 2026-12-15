@@ -1,7 +1,7 @@
 /**
  * SEO copy and structured data for the guest house, in one place.
  * Keyword targets: guest house / AC rooms in Baguiati, Kolkata, near Dum Dum Airport and Bidhannagar station.
- * Only facts the site states; no ratings or prices until they are real (Google penalises made-up review markup).
+ * Only facts the site states; no ratings until they are real (Google penalises made-up review markup).
  */
 import { amenities, faqs, gallery, hours, laundry, nearby, rooms } from "@/config/guest-house";
 import { contact, frontDeskLines, restaurantHref, siteUrl } from "@/config/site";
@@ -10,7 +10,7 @@ export const seo = {
   name: "Floresta Guest House",
   title: "Floresta Guest House Kolkata | AC Rooms near Dum Dum Airport",
   description:
-    "AC rooms with attached bath, Wi-Fi and smart TV in Baguiati, Kolkata, near Dum Dum Airport and Bidhannagar Station. Restaurant on site. Book on WhatsApp.",
+    "AC rooms from ₹1,500 a night with attached bath, free Wi-Fi and smart TV in Baguiati, Kolkata, near Dum Dum Airport and Bidhannagar Station. Restaurant on site.",
   keywords: [
     "guest house in Baguiati",
     "guest house in Kolkata",
@@ -37,6 +37,7 @@ function to24h(t: string) {
 }
 
 const abs = (path: string) => `${siteUrl}${path}`;
+const rates = rooms.map((r) => r.priceFrom).filter((p): p is number => typeof p === "number");
 const feature = (name: string) => ({ "@type": "LocationFeatureSpecification", name, value: true });
 const lodgingId = `${siteUrl}/#lodging`;
 
@@ -65,7 +66,8 @@ export const jsonLd = {
       address: { "@type": "PostalAddress", ...contact.address },
       geo: { "@type": "GeoCoordinates", ...contact.geo },
       hasMap: contact.mapLink,
-      sameAs: [contact.facebook],
+      sameAs: [contact.facebook, contact.instagram],
+      priceRange: `₹${Math.min(...rates).toLocaleString("en-IN")}–₹${Math.max(...rates).toLocaleString("en-IN")} per night`,
       knowsLanguage: ["bn", "hi", "en"],
       checkinTime: to24h(hours.checkIn),
       checkoutTime: to24h(hours.checkOut),
@@ -79,6 +81,16 @@ export const jsonLd = {
           occupancy: { "@type": "QuantitativeValue", minValue: 1, maxValue: r.maxGuests },
           amenityFeature: [...r.features, ...(r.extras ?? [])].map(feature),
           image: r.images.map((i) => abs(i.src)),
+          ...(r.priceFrom
+            ? {
+                offers: {
+                  "@type": "Offer",
+                  price: r.priceFrom,
+                  priceCurrency: "INR",
+                  priceSpecification: { "@type": "UnitPriceSpecification", price: r.priceFrom, priceCurrency: "INR", unitText: "night" },
+                },
+              }
+            : {}),
         })),
         {
           "@type": "Restaurant",

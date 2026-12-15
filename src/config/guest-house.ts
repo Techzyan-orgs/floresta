@@ -1,7 +1,7 @@
 /**
  * Guest house content. Photos are the owner's (Dec 2026 shoot).
  * Two room types (owner, Dec 2026): Deluxe Double for 2 and Family Room for up to 3 (same
- * features; the Family Room only adds a bigger bed and a bigger room). Rates are still to be confirmed.
+ * features; the Family Room only adds a bigger bed and a bigger room). Rates (owner, Dec 2026): ₹1,500 and ₹1,800 a night.
  */
 
 export type GalleryCategory = "Rooms" | "Bathrooms" | "Spaces" | "Dining";
@@ -38,12 +38,12 @@ export type Room = {
   images: { src: string; alt: string }[];
   /** What this room adds over the others, shown as a highlighted checklist. */
   extras?: string[];
-  /** null = "Ask for today's rate" */
+  /** Rate per night in ₹; null = "Ask for today's rate" */
   priceFrom: number | null;
 };
 
 /** Every room has these (owner, Dec 2026). The rooms differ only in `extras`. */
-const roomFeatures = ["Air-conditioned", "Smart TV", "Wi-Fi", "Attached bath with geyser", "Wardrobe and desk", "Daily housekeeping"];
+const roomFeatures = ["Air-conditioned", "Smart TV", "Free Wi-Fi", "Attached bath with geyser", "Wardrobe and desk", "Daily housekeeping"];
 
 export const rooms: Room[] = [
   {
@@ -60,7 +60,7 @@ export const rooms: Room[] = [
       { src: img("room-green-double"), alt: "Deluxe double room with green walls, AC and wardrobe" },
       { src: img("room-lime-double"), alt: "Double bed with yellow cushions and a carved wooden wardrobe" },
     ],
-    priceFrom: null,
+    priceFrom: 1500,
   },
   {
     id: "family-room",
@@ -77,7 +77,7 @@ export const rooms: Room[] = [
       { src: img("room-lavender-suite"), alt: "Large room with a sofa, TV unit and a tree mural" },
       { src: img("room-teal-double"), alt: "Room with a teal feature wall, double bed and sofa" },
     ],
-    priceFrom: null,
+    priceFrom: 1800,
   },
 ];
 
@@ -87,10 +87,10 @@ export const rooms: Room[] = [
  */
 export const amenities = [
   { icon: "ac", title: "Air-conditioning", points: ["Split AC in every room", "Cool all summer long"] },
-  { icon: "bath", title: "Attached bathrooms", points: ["Your own, never shared", "Toiletries on request", "Shower and wash basin"] }, // TODO: confirm toiletries
+  { icon: "bath", title: "Attached bathrooms", points: ["Your own, never shared", "Toiletries provided", "Shower and wash basin"] },
   { icon: "geyser", title: "Geyser hot water", points: ["In every bathroom", "Hot water all year"] },
   { icon: "tv", title: "Smart TV", points: ["In every room", "Your shows after a long day"] },
-  { icon: "wifi", title: "Wi-Fi", points: ["Work and video calls", "Streaming in your room"] }, // TODO: confirm free / speed
+  { icon: "wifi", title: "Free Wi-Fi", points: ["Fast, in every room", "Work, video calls, streaming"] },
   { icon: "housekeeping", title: "Daily housekeeping", points: ["Fresh towels", "Fresh linen", "Room tidied every day"] },
   { icon: "cctv", title: "CCTV security", points: ["Entrance and corridors", "Watched from the front desk"] },
   { icon: "desk", title: "Front desk", points: ["Simple ID check-in", "Bangla, Hindi or English", "Help with cabs"] },
@@ -160,11 +160,11 @@ export const faqs: Faq[] = [
   },
   {
     q: "What kind of rooms do you have, and how many guests can stay?",
-    a: "We have two room types with the same facilities: air-conditioning, a smart TV, Wi-Fi and an attached bathroom with a geyser. The Deluxe Double is for 2 guests. The Family Room has a bigger bed and more space, and takes up to 3 guests.",
+    a: "We have two room types with the same facilities: air-conditioning, a smart TV, Wi-Fi and an attached bathroom with a geyser. The Deluxe Double is for 2 guests at ₹1,500 a night. The Family Room has a bigger bed and more space, takes up to 3 guests, and is ₹1,800 a night.",
   },
   {
-    q: "Is there Wi-Fi, housekeeping and laundry?",
-    a: "Yes. Every room has Wi-Fi and a smart TV, rooms are cleaned daily, and our front desk can arrange laundry for you.",
+    q: "Is there free Wi-Fi, housekeeping and laundry?",
+    a: "Yes. Every room has free, fast Wi-Fi and a smart TV, bathrooms come with toiletries, rooms are cleaned daily, and our front desk can arrange laundry for you.",
   },
   {
     q: "Is food available?",
