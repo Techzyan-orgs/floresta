@@ -13,8 +13,7 @@ export const restaurantUrl = process.env.NEXT_PUBLIC_RESTAURANT_URL?.trim().repl
 export const frontDeskLines = [
   // From the shop sign and public listings. TODO: confirm this number takes WhatsApp.
   { phoneDisplay: "+91 96744 68392", phoneHref: "tel:+919674468392", language: "Bangla / Hindi" },
-  // TODO: PLACEHOLDER number. Replace with the real English-speaking front desk line.
-  { phoneDisplay: "+91 98300 45127", phoneHref: "tel:+919830045127", language: "English" },
+  { phoneDisplay: "+91 74398 58268", phoneHref: "tel:+917439858268", language: "English" },
 ] as const;
 
 export const contact = {
@@ -33,9 +32,8 @@ export const contact = {
   geo: { latitude: 22.6122389, longitude: 88.424247 },
   mapEmbedUrl: "https://www.google.com/maps?q=22.6122389,88.424247&z=17&output=embed",
   mapLink: "https://maps.app.goo.gl/ebGq3YirMRYr7QPX9",
-  // TODO: Instagram handle.
-  instagram: "https://www.instagram.com/",
-  facebook: "https://www.facebook.com/theflorestarestaurant",
+  instagram: "https://www.instagram.com/floresta_restro",
+  facebook: "https://www.facebook.com/share/1JCwNDsU2F",
 };
 
 export function whatsappLink(message: string) {
